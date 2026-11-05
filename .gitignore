@@ -20,6 +20,9 @@ env/
 
 # Generated experiment output
 results/
+results_kmean_profiles/
+verdict/
+slides/
 logs/
 screenshots/
 assets/traces/
@@ -30,3 +33,7 @@ assets/traces/
 # OS/editor files
 .DS_Store
 *.swp
+
+# Generated research artifacts
+kmeans_n5_run.log
+*.zip

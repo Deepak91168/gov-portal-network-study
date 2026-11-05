@@ -1,0 +1,5 @@
+# Values match the <select> option values and autocomplete query recorded
+# from playground/jjm_citizen_corner.py.
+state_option_value: "31"      # Uttar Pradesh
+district_option_value: "471"  # Agra
+village_query: Etmad

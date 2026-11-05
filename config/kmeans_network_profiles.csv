@@ -1,0 +1,6 @@
+condition,throughput_percentile,rtt_loss_percentile,download_mbps,upload_mbps,download_rtt_ms,upload_rtt_ms,download_loss_pct,upload_loss_pct
+D1,Higher-performing download,K-means median,88.81,0.82,14.28,14.28,0.39,0
+D2,Throughput-constrained download,K-means median,6.96,0.82,40.25,40.25,0.15,0
+D3,Loss-affected download,K-means median,19.96,0.82,31.29,31.29,15.85,0
+U1,Higher-performing upload,K-means median with imposed downlink loss,88.81,30.35,23.80,23.80,5.0,0
+U2,Throughput-constrained upload,K-means median with imposed downlink loss,88.81,0.82,44.56,44.56,5.0,0

@@ -1,0 +1,6 @@
+# Board/medium/class/subject/content-type are fixed selections baked into
+# the flow (see portals/diksha/flows/main.py); only the search term and the
+# expected result link are parametrized here.
+search_term: Mathematics
+result_link_name: >-
+  book Digital Textbook Mathematics (For Class 3) Board: State (Assam) Class 3

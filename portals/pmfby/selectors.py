@@ -1,0 +1,11 @@
+"""Reusable PMFBY locators for the premium-calculator flow."""
+
+CALCULATE_NOW_LINK_NAME = "Calculate Now"
+SEASON_LABEL = "Select Season"
+YEAR_LABEL = "Select Year"
+SCHEME_LABEL = "Select Scheme"
+STATE_LABEL = "Select State"
+DISTRICT_LABEL = "Select District"
+CROP_LABEL = "Select Crop"
+AREA_SPINBUTTON_NAME = "Area (In Hectare)"
+CHECK_PREMIUM_BUTTON_NAME = "Check Premium"

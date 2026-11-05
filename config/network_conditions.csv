@@ -1,0 +1,7 @@
+condition,throughput_percentile,rtt_loss_percentile,download_mbps,upload_mbps,download_rtt_ms,upload_rtt_ms,download_loss_pct,upload_loss_pct
+Extreme,P1,P99,0.03,0.01,301,302,33.3,0
+Very poor,P5,P95,0.54,0.07,105,132,19.0,0
+Poor,P10,P90,1.55,0.08,65,84,13.8,0
+Degraded,P15,P85,3.04,0.10,54,69,11.2,0
+Moderately degraded,P25,P75,7.95,0.52,41,54,7.5,0
+Average,P50,P50,30.25,6.04,24,34,0.6,0

@@ -1,0 +1,7 @@
+family,vary_download_throughput,vary_upload_throughput,rtt_source,vary_download_loss
+D-TR,true,false,download,false
+D-RL,false,false,download,true
+D-TL,true,false,average_download,true
+D-ALL,true,false,download,true
+U-ALL,false,true,upload,false
+DU-ALL,true,true,max,true

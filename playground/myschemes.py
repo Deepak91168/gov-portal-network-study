@@ -37,6 +37,8 @@ with sync_playwright() as p:
     except Exception as e:
         print("\nERROR:")
         print(e)
-
+    
+    page.pause()  
+    
     input("Press Enter to close...")
     browser.close()

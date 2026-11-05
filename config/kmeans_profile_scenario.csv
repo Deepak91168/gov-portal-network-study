@@ -1,0 +1,2 @@
+family,vary_download_throughput,vary_upload_throughput,rtt_source,vary_download_loss
+KMEANS,true,true,max,true
