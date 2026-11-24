@@ -78,7 +78,8 @@ def stop_processes(process: subprocess.Popen) -> None:
 
 
 def supervise(args: list[str], checkpoint_path: Path, output_path: Path, *, cwd: Path,
-              env: dict, limit_seconds: float = WORKFLOW_LIMIT_SECONDS) -> tuple[dict, str | None, int]:
+              env: dict, limit_seconds: float = WORKFLOW_LIMIT_SECONDS,
+              progress=None) -> tuple[dict, str | None, int]:
     state = {}
     reason = None
     launched = time.monotonic()
@@ -89,6 +90,8 @@ def supervise(args: list[str], checkpoint_path: Path, output_path: Path, *, cwd:
             while True:
                 if checkpoint_path.exists():
                     state = json.loads(checkpoint_path.read_text())
+                    if progress is not None:
+                        progress(state)
                 now = time.monotonic()
                 started = state.get("workflow_started_monotonic")
                 finished = state.get("workflow_finished_monotonic")
@@ -99,6 +102,8 @@ def supervise(args: list[str], checkpoint_path: Path, output_path: Path, *, cwd:
                     # if its timestamp is still within the workflow budget.
                     if checkpoint_path.exists():
                         state = json.loads(checkpoint_path.read_text())
+                        if progress is not None:
+                            progress(state)
                         finished = state.get("workflow_finished_monotonic")
                     if finished is None or finished - started >= limit_seconds:
                         reason = "WorkflowTimeout"
@@ -108,6 +113,8 @@ def supervise(args: list[str], checkpoint_path: Path, output_path: Path, *, cwd:
                     # above and exit; do not classify that race as a crash.
                     if checkpoint_path.exists():
                         state = json.loads(checkpoint_path.read_text())
+                        if progress is not None:
+                            progress(state)
                     started = state.get("workflow_started_monotonic")
                     finished = state.get("workflow_finished_monotonic")
                     if started is not None and finished is not None and finished - started >= limit_seconds:

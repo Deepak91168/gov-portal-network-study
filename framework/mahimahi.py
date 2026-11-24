@@ -62,7 +62,14 @@ def load_scenarios(conditions_path: Path, families_path: Path) -> list[Scenario]
             row[key] = value
         if row["upload_loss_pct"] != 0:
             raise ValueError("Upload loss is unavailable in this study; expected 0 (not emulated)")
-    average = next((row for row in conditions if row["slug"] == "average"), None)
+    # Historical matrices call the held-factor reference "Average".  The
+    # throughput-threshold study labels the same role explicitly as P50.
+    references = [
+        row for row in conditions
+        if row["slug"] == "average"
+        or row["throughput_percentile"].strip().upper() == "P50"
+    ]
+    average = references[0] if len(references) == 1 else None
     families = read_csv(families_path, {
         "family", "vary_download_throughput", "vary_upload_throughput", "rtt_source",
         "vary_download_loss",
@@ -85,7 +92,9 @@ def load_scenarios(conditions_path: Path, families_path: Path) -> list[Scenario]
         for family in families
     )
     if needs_average and average is None:
-        raise ValueError("An Average condition is required for held-constant factors")
+        raise ValueError(
+            "Held-constant factors require exactly one Average/P50 reference condition"
+        )
     unique = {}
     for condition in conditions:
         for family in families:
@@ -120,16 +129,31 @@ def write_trace(path: Path, mbps: float, delivery_bytes: int) -> dict:
     # not period-1; starting at zero would add an extra boundary opportunity.
     if not isinstance(delivery_bytes, int) or not 1 <= delivery_bytes <= 65536:
         raise ValueError("Invalid Mahimahi delivery opportunity size")
-    rate = Fraction(str(mbps)) * 1000 / (delivery_bytes * 8)
+    requested_rate = Fraction(str(mbps)) * 1000 / (delivery_bytes * 8)
+    rate = requested_rate
+    approximated = False
+    if rate.numerator > 100_000 or rate.denominator > 3_600_000:
+        # Six-decimal empirical percentiles can have enormous exact rational
+        # periods. Find the nearest bounded rational while leaving headroom so
+        # its numerator cannot cross the trace-size safety limit by rounding.
+        max_denominator = min(
+            3_600_000,
+            max(1, int((100_000 - 2) / float(rate))),
+        )
+        rate = rate.limit_denominator(max_denominator)
+        approximated = rate != requested_rate
     count, period = rate.numerator, rate.denominator
     if count <= 0 or count > 100_000 or period > 3_600_000:
         raise ValueError("Throughput precision produces an impractically large trace")
     content = "".join(f"{(i * period + count - 1) // count}\n" for i in range(1, count + 1))
     path.write_text(content)
+    capacity = count * delivery_bytes * 8 / (period * 1000)
     return {"path": str(path), "sha256": hashlib.sha256(content.encode()).hexdigest(),
             "period_ms": period, "opportunities": count,
             "delivery_opportunity_bytes": delivery_bytes,
-            "capacity_mbps": count * delivery_bytes * 8 / (period * 1000)}
+            "requested_mbps": mbps, "capacity_mbps": capacity,
+            "rate_approximated": approximated,
+            "capacity_error_pct": (capacity - mbps) / mbps * 100}
 
 
 def check_installation() -> dict:
@@ -229,8 +253,8 @@ def child_environment() -> dict:
     # An inherited passthrough flag would silently disable all shaping.
     env.pop("MAHIMAHI_PASSTHROUGH_UNTIL_SIGNAL", None)
     env.pop("MAHIMAHI_BASE", None)
-    for key in list(env):
-        if key.lower() in {"http_proxy", "https_proxy", "all_proxy", "no_proxy"}:
-            env.pop(key)
+    # Preserve the host's proxy configuration. Some portals are unreachable
+    # from the institutional network without it (DIKSHA is one example), and
+    # proxy packets still traverse the Mahimahi namespace and shaped link.
     env["PYTHONUNBUFFERED"] = "1"
     return env

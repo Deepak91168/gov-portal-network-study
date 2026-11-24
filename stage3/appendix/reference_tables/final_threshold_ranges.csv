@@ -1,0 +1,7 @@
+portal,download_range_mbps,download_successes_lower_to_upper,upload_range_mbps,upload_successes_lower_to_upper,provenance_note
+myScheme,0.354-0.424,1/5 -> 5/5,0.0425-0.0492,1/5 -> 3/5,saved adaptive-threshold experiment
+Agmarknet,0-0.1728,below-range -> 4/5,0-0.0237,below-range -> 4/5,zero is a placeholder for below the lowest tested rate
+JJM,2.486-2.858,0/5 -> 3/5,0.164-0.188,1/5 -> 3/5,saved adaptive-threshold experiment
+PMFBY,0.354-0.424,1/5 -> 5/5,0.0274-0.0317,2/5 -> 3/5,saved adaptive-threshold experiment
+Janaushadhi,0.354-0.424,2/5 -> 4/5,0.0274-0.0317,2/5 -> 5/5,saved adaptive-threshold experiment
+DIKSHA,0.398-0.478,0/5 -> 4/5,0.029-0.035,1/5 -> 5/5,user-reported separate-computer experiment; not in saved study files

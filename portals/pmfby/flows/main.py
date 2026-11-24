@@ -1,13 +1,15 @@
 """Implement the PMFBY premium-calculator workflow in this module."""
 
-from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Locator, Page
+import re
+
+from playwright.sync_api import Page
 
 from framework.metrics import WorkflowMeasurements
+from framework.timing import homepage_timeout_ms
 from portals.pmfby.portal import PmfbyPortal
 from portals.pmfby.selectors import (
     AREA_SPINBUTTON_NAME,
-    CALCULATE_NOW_LINK_NAME,
+    CALCULATE_NOW_BUTTON_NAME,
     CHECK_PREMIUM_BUTTON_NAME,
     CROP_LABEL,
     DISTRICT_LABEL,
@@ -18,10 +20,11 @@ from portals.pmfby.selectors import (
 )
 
 
-RESULTS_SETTLE_TIMEOUT_MS = 20_000
+RESULTS_SETTLE_TIMEOUT_MS = 30_000
 # Degraded/lossy Mahimahi profiles (e.g. D3's 15.85% download loss) can push
 # post-domcontentloaded hydration well past Playwright's 30s default.
 HOMEPAGE_EXPECTED_STATE_TIMEOUT_MS = 90_000
+PREMIUM_RESULT_TEXT = re.compile(r"Premium Paid By Farmer \(Rs\)\s*\d+")
 
 
 def run_premium_calculation(
@@ -33,14 +36,14 @@ def run_premium_calculation(
     District -> Crop -> Area, then request the premium."""
     step = measurements.measure_step
 
-    calculate_now = page.get_by_role("link", name=CALCULATE_NOW_LINK_NAME)
+    calculate_now = page.get_by_role("button", name=CALCULATE_NOW_BUTTON_NAME)
     step(
         1,
         "open_homepage",
         lambda: page.goto(
             PmfbyPortal.base_url,
             wait_until="domcontentloaded",
-            timeout=240_000,
+            timeout=homepage_timeout_ms(),
         ),
         calculate_now,
         navigation=True,
@@ -53,7 +56,6 @@ def run_premium_calculation(
         "open_calculator",
         calculate_now.click,
         season_select,
-        navigation=True,
         expected_state_timeout_ms=HOMEPAGE_EXPECTED_STATE_TIMEOUT_MS,
     )
 
@@ -113,18 +115,11 @@ def run_premium_calculation(
         check_premium,
     )
 
+    premium_result = page.get_by_text(PREMIUM_RESULT_TEXT).first
     step(
         10,
         "calculate_premium",
-        lambda: _submit_and_settle(page, check_premium),
-        page.locator("body"),
+        check_premium.click,
+        premium_result,
         expected_state_timeout_ms=RESULTS_SETTLE_TIMEOUT_MS,
     )
-
-
-def _submit_and_settle(page: Page, check_premium: Locator) -> None:
-    check_premium.click()
-    try:
-        page.wait_for_load_state("networkidle", timeout=RESULTS_SETTLE_TIMEOUT_MS)
-    except PlaywrightError:
-        pass

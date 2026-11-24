@@ -1,9 +1,9 @@
 # Government Portal Network Study
 
 Browser-based performance experiments for government web portals under different
-network conditions. The current implementation automates the
-[myScheme](https://www.myscheme.gov.in/) scheme-discovery flow with Playwright
-and records basic workflow timings.
+network conditions. The implementation automates multiple portal workflows with
+Playwright, including [myScheme](https://www.myscheme.gov.in/) scheme discovery
+and JJM Citizen Corner village lookup, and records workflow timings.
 
 ## Project status
 
@@ -11,6 +11,7 @@ Implemented:
 
 - Firefox automation through Playwright.
 - myScheme profile-driven scheme discovery.
+- JJM Citizen Corner state/district selection, village autocomplete, and Show.
 - Navigation, workflow, and recommended-scheme load timings.
 - Request/response and failed-request instrumentation in `framework/metrics.py`.
 - YAML-based user profiles and network configuration models.
@@ -68,6 +69,21 @@ Firefox in headless mode. Each run uses a fresh Firefox process and isolated
 browser context, then closes it before the next run. Progress is written to the
 terminal and to the experiment log.
 
+To visually validate a portal workflow without Mahimahi or any emulated
+network condition, run one ordinary baseline workflow with `--headed`:
+
+```bash
+.venv/bin/python -m scripts.run_experiment \
+  --portal agmarknet \
+  --runs 1 \
+  --headed \
+  --results-dir results_visual_validation
+```
+
+This uses the active network exactly as the ordinary baseline runner does.
+`--headed` applies only to that invocation and does not change the registered
+portal's normal browser setting.
+
 ## Configuration
 
 Edit `config/profiles/user1.yaml` to change the answers used by the automated
@@ -99,7 +115,7 @@ by `framework.models.NetworkConfig`.
 config/
     profiles/user1.yaml             Input answers for the myScheme flow
     profiles/agmarknet.yaml         State/district/commodity-group labels
-    profiles/jjm_citizen_corner.yaml  State/district select values and village query
+    profiles/jjm_citizen_corner.yaml  State/district values and village autocomplete query
     profiles/pmfby.yaml             Season/year/scheme/state/district/crop select values
     profiles/diksha.yaml            Search term and expected result link
     network_conditions.csv          Six static network conditions
@@ -525,11 +541,14 @@ marking partial measurements. Request counts for the interrupted step are not
 available; its zero counts are placeholders and must not be treated as measured
 zeros. Workflow totals then reflect the last saved checkpoint.
 
-Worker progress is immediately available in its `runs/<run_id>/process.log`
-and is incorporated into `experiment.log` at the end of the run. Failed attempts,
-setup errors, and interrupted experiments retain their files. Historical baseline
-directories are never overwritten. Full packet logs can consume substantial disk
-space in long batches.
+The terminal and scenario `experiment.log` show compact live run/step progress,
+including elapsed time, the failure step, a one-line error, and the corresponding
+run-log path. Complete worker and Playwright diagnostics remain in
+`runs/<run_id>/process.log`; the long worker output is not duplicated into the
+terminal or scenario log. The full Mahimahi invocation remains in each run's
+`command.json`. Failed attempts, setup errors, and interrupted experiments retain
+their files. Historical baseline directories are never overwritten. Full packet
+logs can consume substantial disk space in long batches.
 
 To inspect a batch, set its exact directory once (replace the example path):
 
@@ -695,3 +714,150 @@ for p in myscheme agmarknet jjm_citizen_corner pmfby diksha janaushadhi; do
   echo "=== $p $(date) ===" | tee -a kmeans_n5_run.log
   python -m scripts.run_kmeans_experiment --portal $p --runs 5 2>&1 | tee -a kmeans_n5_run.log
 done
+
+## Adaptive two-layer throughput-threshold study
+
+This study is independent of the historical percentile and K-means studies.
+It varies one throughput direction at a time while holding the other direction
+at P50 and download packet-drop probability at its P50 value (0.760459%).
+RTT is not emulated, so it remains the live network RTT. Upload loss is not
+emulated. Portal workflows and their existing failure rules are reused without
+modification.
+
+The adaptive runner reduces unnecessary experiments without changing portal
+automation or its existing failure rules. For each direction, Layer 1 runs
+best-to-worst as P50 → P25 → P20 → P10 → P5 → P1 and stops immediately after
+the first majority failure. P15 is intentionally excluded from this
+time-constrained design. Layer 2 runs three sequential geometric-midpoint
+profiles only inside the last-pass/first-fail interval. A midpoint that passes
+becomes the new upper bound; one that fails becomes the new lower bound.
+
+`--runs` must be odd so the majority cannot tie. With N=5, three or more
+completed workflows is a pass. Duration is always measured but is never a
+failure criterion. Download and upload are searched independently and all
+throughput-shaped runs execute sequentially to avoid bandwidth interference.
+Adaptive studies cap homepage navigation at 120 seconds to avoid spending four
+minutes on a page that is not usable under the tested condition. This override
+is recorded in the study and controlled-batch manifests; baseline runs retain
+their established 240-second homepage allowance.
+
+Throughput is shaped, and download receives an independent 0.760459% Mahimahi
+packet-drop probability. The live path may also lose packets, so combined
+observed loss can be higher (for independent drops, `p_live + p_shaped -
+p_live * p_shaped`). RTT and upload loss are left to the live network.
+
+| Profile | Download (Mbps) | Upload (Mbps) |
+| --- | ---: | ---: |
+| P1 | 0.172815 | 0.023676 |
+| P5 | 0.725219 | 0.076293 |
+| P10 | 1.881413 | 0.083146 |
+| P20 | 5.737913 | 0.246500 |
+| P25 | 8.669390 | 0.614737 |
+| P50 | 31.995752 | 7.113619 |
+
+```bash
+# One portal, both layers and both directions, N=5.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal myscheme --runs 5
+
+# JJM Citizen Corner, both layers and both directions, N=5.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal jjm_citizen_corner --runs 5
+
+# Operational smoke test only; N=1 is not threshold evidence.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal myscheme --runs 1
+
+# Run only Layer 1, inspect its measured transition, then resume with Layer 2.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal myscheme --runs 5 --layers 1
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --resume results_threshold_profiles/adaptive-threshold__<scope>__n005__<timestamp> \
+  --layers 2
+
+# Controlled diagnostic: headed, but still shaped at P50 download.
+# Use scripts.run_experiment --headed for a pure automation-only check.
+.venv/bin/python -m scripts.run_controlled_experiment \
+  --portal myscheme \
+  --conditions config/threshold_network_profiles.csv \
+  --families config/threshold_scenarios.csv \
+  --study-design threshold \
+  --scenario p50-D-THRESH \
+  --runs 1 \
+  --headed \
+  --results-dir results_threshold_profiles/headed_checks
+
+# Selected portals, sequentially, N=5.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal myscheme --portal agmarknet --runs 5
+
+# Every registered portal, sequentially, N=5.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment --all-portals --runs 5
+
+# All portals, both directions, N=5, including adaptive refinement.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --all-portals --runs 5 --layers all
+
+# Download only, or upload only.
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --portal myscheme --direction download --runs 5
+
+# Resume an interrupted study (selection and N come from its manifest).
+.venv/bin/python -m scripts.run_adaptive_threshold_experiment \
+  --resume results_threshold_profiles/adaptive-threshold__<scope>__n005__<timestamp>
+
+# Check progress from another terminal while the study is running.
+.venv/bin/python -m scripts.show_threshold_progress \
+  results_threshold_profiles/adaptive-threshold__<scope>__n005__<timestamp>
+```
+
+Adaptive threshold scenarios shape throughput and apply the configured
+independent download packet-drop probability; RTT and upload loss remain
+unshaped and are determined by the live network.
+
+Each invocation creates one study directory:
+
+```text
+results_threshold_profiles/adaptive-threshold__<scope>__nNNN__<timestamp>/
+    study_manifest.json
+    experiment.log
+    consolidated_results.json
+    consolidated_results.csv
+    threshold_bounds.json
+    threshold_bounds.csv
+    inputs/
+    portals/
+        <portal>/
+            portal_summary.json
+            portal_summary.csv
+            threshold_bounds.json
+            threshold_bounds.csv
+            <download|upload>/
+                decision.json
+                layer_1/<profile>/
+                    result.json
+                    launcher.log
+                    <portal>/controlled/<complete controlled batch>/
+                layer_2/<R1|R2|R3>/
+                    network_profile.csv
+                    result.json
+                    launcher.log
+                    <portal>/controlled/<complete controlled batch>/
+```
+
+Every profile directory retains the generated network input, launch command,
+terminal log, Mahimahi traces and packet logs, per-run process logs, checkpoints,
+measurements, and controlled summaries. The top-level bounds files give the
+final failure and success throughput bounds independently for every portal and
+direction. `reference_failed` means P50 itself did not achieve a majority pass;
+`below_tested_range` means even P1 passed; `refined` means Layer 2 completed.
+
+Live output and the top-level `experiment.log` intentionally contain only
+study/profile decisions and one start/outcome line per run. `progress.json` is
+updated durably during execution. Full controlled-run console output is stored
+in each profile's `launcher.log`; complete UI-step details remain in the nested
+scenario `experiment.log` and `runs/run_NNN/process.log` files.
+
+The older `scripts.run_threshold_experiment` command remains available only for
+reproducing the exhaustive seven-profile Layer 1 design. New time-constrained
+threshold studies should use the adaptive runner above.

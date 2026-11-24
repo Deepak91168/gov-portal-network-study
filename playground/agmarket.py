@@ -21,6 +21,9 @@ with sync_playwright() as p:
     # STATE
     # -------------------------
 
+    
+    page.pause()
+    
     page.get_by_role(
         "button",
         name="All States/UT, All States/UT"

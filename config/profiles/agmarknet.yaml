@@ -1,8 +1,2 @@
-# Descriptive labels for the recorded AGMARKNET filter selections. The
-# multi-select filter widgets on agmarknet.gov.in are not backed by native
-# <select> elements, so the workflow drives them positionally (see
-# portals/agmarknet/flows/main.py); these values document what that
-# position currently corresponds to rather than parametrizing the clicks.
-state: Uttar Pradesh
-district: Agra
-commodity_group: Cereals
+# The current recorded flow is positional and stops at the captcha boundary.
+# No profile-supplied form values are required.

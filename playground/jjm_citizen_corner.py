@@ -1,71 +1,53 @@
-from playwright.sync_api import sync_playwright, expect
+"""Visually validate the current JJM state/district-to-PM2 workflow."""
+
+import re
+
+from playwright.sync_api import sync_playwright
+
 
 URL = "https://ejalshakti.gov.in/jjm/citizen_corner/villageinformation.aspx"
+PM2_LINK = re.compile(r"PM2 - JJM Benchmark - State", re.IGNORECASE)
 
-with sync_playwright() as p:
 
-    browser = p.firefox.launch(headless=False)
-    page = browser.new_page()
+def main() -> None:
+    with sync_playwright() as playwright:
+        browser = playwright.firefox.launch(headless=False)
+        context = browser.new_context()
+        page = context.new_page()
 
-    page.goto(
-        URL,
-        wait_until="domcontentloaded",
-        timeout=120000
-    )
+        try:
+            print(f"Opening {URL}")
+            page.goto(URL, wait_until="domcontentloaded", timeout=240_000)
+            print(f"Loaded: {page.title()} | {page.url}")
 
-    # State → Uttar Pradesh
-    page.locator("#ddState").select_option("31")
+            # Inspector exists only in this playground. Click Resume to watch
+            # the state -> district -> PM2 sequence execute.
+            page.pause()
 
-    # District → Agra
-    page.locator("#ddDistrict").select_option("471")
+            with page.expect_navigation(
+                wait_until="domcontentloaded", timeout=90_000
+            ):
+                page.locator("#ddState").select_option("31")
 
-    # --------------------------------------------------
-    # VILLAGE AUTOCOMPLETE
-    # --------------------------------------------------
+            page.locator('#ddDistrict option[value="471"]').wait_for(
+                state="attached", timeout=90_000
+            )
+            with page.expect_navigation(
+                wait_until="domcontentloaded", timeout=90_000
+            ):
+                page.locator("#ddDistrict").select_option("471")
 
-    village = page.locator("#txtvillname")
+            with page.expect_navigation(
+                wait_until="domcontentloaded", timeout=90_000
+            ):
+                page.get_by_role("link", name=PM2_LINK).click()
 
-    # Real key events because website uses:
-    # onkeyup="showAutoComplete(this)"
-    village.click()
-    village.press_sequentially("Etmad", delay=100)
+            print(f"Flow finished: {page.title()} | {page.url}")
+            input("Inspect the result. Press Enter here to close...")
+        finally:
+            context.close()
+            browser.close()
 
-    # Wait for autocomplete table
-    table = page.locator("#tblvillage")
-    table.wait_for(state="visible", timeout=10000)
 
-    # Get recommendation rows, ignoring the header
-    recommendations = page.locator(
-        "#tblvillage td[onclick]"
-    )
-
-    # Wait until at least one recommendation exists
-    expect(recommendations.first).to_be_visible(timeout=10000)
-
-    print(
-        "Selecting first recommendation:",
-        recommendations.first.inner_text()
-    )
-
-    # Click FIRST recommendation
-    recommendations.first.click()
-
-    # Make sure autocomplete actually populated textbox
-    expect(village).not_to_have_value("Etmad", timeout=10000)
-
-    print("Selected village:", village.input_value())
-
-    # --------------------------------------------------
-    # SHOW
-    # --------------------------------------------------
-
-    page.get_by_role(
-        "button",
-        name="Show"
-    ).click()
-
-    print("Show clicked successfully")
-
-    input("Press Enter to close...")
-
-    browser.close()
+if __name__ == "__main__":
+    main()

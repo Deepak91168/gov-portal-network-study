@@ -1,0 +1,79 @@
+STAGE III RESULTS DECK: SUGGESTED SLIDE ORDER
+
+Stage II already covers the motivation, M-Lab dataset, data cleaning, percentile
+and K-means profile design, and the end-to-end pipeline. Avoid repeating those
+slides. Stage III should focus on what the portal experiments found.
+
+MAIN DECK (about 7-9 slides)
+
+1. Results overview
+   Use: 01_coarse_profile_success_heatmap.png
+   Message: completion becomes unreliable as profiles worsen, but the transition
+   differs by portal and direction. Empty cells mean not tested.
+
+2. Final threshold ranges
+   Use: 02_final_threshold_ranges.png
+   Message: report ranges and pass counts, not a single universal cutoff.
+   The table's DIKSHA row is reported from the user's separate-computer results;
+   it is not part of the saved six-portal adaptive-study files. The zero lower
+   bound for Agmarknet means "below the lowest tested rate", not a zero-rate test.
+
+3. Adaptive threshold localization
+   Use: 03_observed_threshold_brackets.png
+   Message: R1-R3 refined the observed brackets for the five portals with
+   usable network-failure evidence. Explain that these are empirical ranges,
+   not deterministic guarantees. The chart excludes DIKSHA's saved UI-confounded
+   outcomes; do not combine it with the separately reported DIKSHA row.
+
+4. End-to-end user-visible cost at the reference network
+   Use: 04_p50_flow_runtime.png
+   Message: compare complete workflow times across portals and directions.
+   These are successful P50 workflow means, not page-load-only timings.
+
+5. Conditions with longer workflows
+   Use: 05_kmeans_workflow_slowdown.png
+   Message: D1/D2/D3/U1/U2 results are a separate saved K-means experiment.
+   Explain within-portal D1 normalization and do not mix these labels with P/R.
+
+6. Where time is spent
+   Use: 06_kmeans_mean_step_time.png
+   Message: show the measured mean step duration and successful step-sample
+   counts. Choose one portal-specific step figure from the appendix to explain
+   a concrete bottleneck; do not show every portal's detailed heatmap in the
+   main narrative.
+
+7. Portal-specific profile trend (optional, or one slide per key portal)
+   Select from appendix/adaptive_flow_time/. The six charts show successful-flow
+   means and medians across the tested download/upload profile settings. These
+   trends are not necessarily monotonic; mention sample counts and partial
+   successes.
+
+8. Limitations / interpretation
+   State the 3/5 pass rule, five attempts per saved adaptive profile where
+   applicable, no added RTT (native RTT retained), fixed 0.760459% download
+   loss, and 0% upload loss. DIKSHA's original automated failures were
+   login/board-selector-confounded; only use the separately reported thresholds
+   with their source clearly disclosed. The measured study had 435 attempts,
+   309 successes, and 126 failures.
+
+9. Takeaway / next step
+   Emphasize application-specific accessibility under poor connectivity.
+   Present these ranges as initial empirical evidence, not universal service
+   guarantees. Acknowledge non-monotonic outcomes and limited repetitions.
+
+APPENDIX MATERIAL
+
+- appendix/adaptive_flow_time/: all six adaptive P/R mean-and-median trend plots.
+- appendix/adaptive_step_timing/: six combined per-portal plots plus selected
+  direction-specific download/upload heatmaps.
+- appendix/kmeans_portal_workflows/: all six per-portal D/U mean/median trends.
+- appendix/kmeans_step_timing/: all six D1/D2/D3/U1/U2 step timing heatmaps.
+- appendix/reference_tables/: flow_completion_times.txt and
+  kmeans_profile_flow_times.md for exact numbers and run counts, plus
+  final_threshold_ranges.csv for the slide table values and source notes.
+
+Figure files are provided as PNG for quick insertion and PDF for vector-quality
+scaling. The source studies and methods are documented in
+../ntw_thr/threshold_report.md. All copied experimental plots are from saved
+results; only DIKSHA's extra threshold row is user-reported from another
+computer and is labeled as such in the final threshold table.

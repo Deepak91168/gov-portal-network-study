@@ -1,5 +1,4 @@
-# Values match the <select> option values and autocomplete query recorded
-# from playground/jjm_citizen_corner.py.
+# Values match the state, district, and autocomplete query used by the village lookup.
 state_option_value: "31"      # Uttar Pradesh
 district_option_value: "471"  # Agra
 village_query: Etmad

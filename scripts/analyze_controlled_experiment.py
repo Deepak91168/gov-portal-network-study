@@ -56,20 +56,43 @@ def analyze(directory: Path) -> dict:
     early = summary.get("early_stopping", experiment.get("early_stopping", {}))
     stopped_early = bool(early.get("stopped_early"))
     if stopped_early:
-        threshold = early.get("zero_success_threshold_valid_runs")
-        valid_threshold = isinstance(threshold, int) and threshold > 0
-        check(valid_threshold, "Early-stopping threshold is invalid")
-        if valid_threshold:
-            check(experiment["requested_runs"] > threshold,
-                  "Early stopping was enabled for a small run")
-            check(len(runs) == threshold, "Early-stopped run count differs from its threshold")
-            check(not any(r["workflow_summary"]["success"] for r in runs),
-                  "Early-stopped scenario contains a successful workflow")
-            check(early.get("stopping_reason") == f"zero_successes_after_{threshold}_valid_runs",
-                  "Early-stopping reason is inconsistent")
-            check(math.isclose(early.get("approximate_95pct_upper_success_rate", -1),
-                               round(3 / threshold, 4)),
-                  "Early-stopping success-rate bound is inconsistent")
+        consecutive_threshold = early.get("consecutive_outcome_threshold")
+        if consecutive_threshold is not None:
+            valid_threshold = isinstance(consecutive_threshold, int) and consecutive_threshold >= 2
+            check(valid_threshold, "Consecutive-outcome stopping threshold is invalid")
+            if valid_threshold:
+                check(len(runs) == consecutive_threshold,
+                      "Early-stopped run count differs from its consecutive threshold")
+                recent = runs[-consecutive_threshold:]
+                outcomes = [run["workflow_summary"]["success"] for run in recent]
+                decision = (
+                    "pass" if all(outcomes) else
+                    "fail" if not any(outcomes) else None
+                )
+                check(decision is not None,
+                      "Early-stopped runs do not have a consecutive matching outcome")
+                check(early.get("consecutive_outcome") == decision,
+                      "Consecutive-outcome decision is inconsistent")
+                check(early.get("stopping_reason") ==
+                      f"{decision}_after_{consecutive_threshold}_consecutive",
+                      "Consecutive-outcome stopping reason is inconsistent")
+                check(experiment["requested_runs"] > consecutive_threshold,
+                      "Consecutive-outcome stopping was enabled for a small run")
+        else:
+            threshold = early.get("zero_success_threshold_valid_runs")
+            valid_threshold = isinstance(threshold, int) and threshold > 0
+            check(valid_threshold, "Early-stopping threshold is invalid")
+            if valid_threshold:
+                check(experiment["requested_runs"] > threshold,
+                      "Early stopping was enabled for a small run")
+                check(len(runs) == threshold, "Early-stopped run count differs from its threshold")
+                check(not any(r["workflow_summary"]["success"] for r in runs),
+                      "Early-stopped scenario contains a successful workflow")
+                check(early.get("stopping_reason") == f"zero_successes_after_{threshold}_valid_runs",
+                      "Early-stopping reason is inconsistent")
+                check(math.isclose(early.get("approximate_95pct_upper_success_rate", -1),
+                                   round(3 / threshold, 4)),
+                      "Early-stopping success-rate bound is inconsistent")
     else:
         check(len(runs) == experiment["requested_runs"], "Requested repetitions are incomplete")
     check(len({r["run_id"] for r in runs}) == len(runs), "Duplicate run IDs")

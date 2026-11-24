@@ -1,9 +1,9 @@
-"""Implement the JJM Citizen Corner village-lookup workflow in this module."""
+"""Implement the JJM Citizen Corner village-lookup workflow."""
 
-from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Locator, Page, expect
 
 from framework.metrics import WorkflowMeasurements
+from framework.timing import homepage_timeout_ms
 from portals.jjm_citizen_corner.portal import JjmCitizenCornerPortal
 from portals.jjm_citizen_corner.selectors import (
     DISTRICT_SELECT,
@@ -15,8 +15,7 @@ from portals.jjm_citizen_corner.selectors import (
 )
 
 
-AUTOCOMPLETE_TIMEOUT_MS = 90_000
-RESULTS_SETTLE_TIMEOUT_MS = 20_000
+AUTOCOMPLETE_TIMEOUT_MS = 10_000
 HOMEPAGE_EXPECTED_STATE_TIMEOUT_MS = 90_000
 
 
@@ -25,7 +24,7 @@ def run_village_lookup(
     profile: dict,
     measurements: WorkflowMeasurements,
 ) -> None:
-    """Select State -> District, look up a village by autocomplete, then Show."""
+    """Select State -> District, choose an autocomplete result, then Show."""
     step = measurements.measure_step
 
     state_select = page.locator(STATE_SELECT)
@@ -35,7 +34,7 @@ def run_village_lookup(
         lambda: page.goto(
             JjmCitizenCornerPortal.base_url,
             wait_until="domcontentloaded",
-            timeout=240_000,
+            timeout=homepage_timeout_ms(),
         ),
         state_select,
         navigation=True,
@@ -46,7 +45,12 @@ def run_village_lookup(
     step(
         2,
         "select_state",
-        lambda: state_select.select_option(profile["state_option_value"]),
+        lambda: _select_state(
+            page,
+            state_select,
+            profile["state_option_value"],
+            profile["district_option_value"],
+        ),
         district_select,
     )
 
@@ -71,38 +75,44 @@ def run_village_lookup(
     step(
         5,
         "select_village_suggestion",
-        lambda: _select_first_suggestion(page, village_input, profile["village_query"]),
+        lambda: _select_first_suggestion(
+            page, village_input, profile["village_query"]
+        ),
         show_button,
+        expected_state_timeout_ms=AUTOCOMPLETE_TIMEOUT_MS,
     )
 
     step(
         6,
         "submit_show",
-        lambda: _submit_and_settle(page, show_button),
+        show_button.click,
         page.locator("body"),
-        navigation=True,
-        expected_state_timeout_ms=RESULTS_SETTLE_TIMEOUT_MS,
     )
+
+
+def _select_state(
+    page: Page,
+    state_select: Locator,
+    state_value: str,
+    district_value: str,
+) -> None:
+    state_select.select_option(state_value)
+    page.locator(
+        f'{DISTRICT_SELECT} option[value="{district_value}"]'
+    ).wait_for(state="attached", timeout=AUTOCOMPLETE_TIMEOUT_MS)
 
 
 def _search_village(village_input: Locator, query: str) -> None:
     village_input.click()
-    # Real key events because the site wires autocomplete through onkeyup.
-    # A larger delay avoids piling up one lookup request per keystroke on an
-    # already-lossy connection.
-    village_input.press_sequentially(query, delay=350)
+    village_input.press_sequentially(query, delay=100)
 
 
-def _select_first_suggestion(page: Page, village_input: Locator, query: str) -> None:
+def _select_first_suggestion(
+    page: Page,
+    village_input: Locator,
+    query: str,
+) -> None:
     recommendations = page.locator(VILLAGE_AUTOCOMPLETE_ROWS)
     expect(recommendations.first).to_be_visible(timeout=AUTOCOMPLETE_TIMEOUT_MS)
     recommendations.first.click()
     expect(village_input).not_to_have_value(query, timeout=AUTOCOMPLETE_TIMEOUT_MS)
-
-
-def _submit_and_settle(page: Page, show_button: Locator) -> None:
-    show_button.click()
-    try:
-        page.wait_for_load_state("networkidle", timeout=RESULTS_SETTLE_TIMEOUT_MS)
-    except PlaywrightError:
-        pass

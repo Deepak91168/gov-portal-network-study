@@ -1,0 +1,51 @@
+portal,step_number,step_name,precise_duty,expected_completion_check
+myScheme,1,open_homepage,Open myScheme and wait for the Find Schemes entry point.,Find Schemes For You button is visible.
+myScheme,2,start_discovery,Start the recommendation questionnaire; allow bounded client hydration/retries.,Gender answer option becomes visible.
+myScheme,3,select_gender,Choose the configured gender.,Age combobox becomes available.
+myScheme,4,select_age,Choose the configured age and advance the questionnaire.,Next combobox/question is available.
+myScheme,5,select_state,Choose the configured state and advance.,Configured location option is visible.
+myScheme,6,select_location,Choose the configured district/location and advance.,Category option is visible.
+myScheme,7,select_category,Choose the configured category/caste and advance.,Disability question is visible.
+myScheme,8,select_disability,Answer the disability question.,Minority question is visible.
+myScheme,9,select_minority,Answer the minority question and advance.,Student question is visible.
+myScheme,10,select_student,Answer the student question and advance.,Below-poverty-line (BPL) question is visible.
+myScheme,11,select_bpl,Answer the BPL question.,Family-income field is visible.
+myScheme,12,submit_answers,"Enter configured family and guardian incomes, then submit the questionnaire.",First recommended scheme is visible.
+myScheme,13,open_recommended_scheme,Open the first recommended scheme.,Navigation completes and the destination page is available.
+Agmarknet,1,open_homepage,Open AGMARKNET and wait for the state-filter control.,State-filter button is visible.
+Agmarknet,2,open_state_filter,Open the state filter.,All States option is visible.
+Agmarknet,3,clear_all_states,Choose All States to clear the preselected state set.,State checkbox is available.
+Agmarknet,4,select_state,Select the first state checkbox after clearing the defaults.,Fetch button is visible.
+Agmarknet,5,submit_query,Submit the state query.,Expected CAPTCHA/error-boundary response is visible.
+JJM,1,open_homepage,Open JJM Citizen Corner.,State selector is visible.
+JJM,2,select_state,Select the configured state and wait for its district option to load.,Configured district option is attached.
+JJM,3,select_district,Select the configured district.,Village autocomplete input is available.
+JJM,4,search_village,Type the configured village query with sequential key events.,Village autocomplete table appears.
+JJM,5,select_village_suggestion,Click the first visible autocomplete suggestion.,Village input is populated and Show button is available.
+JJM,6,submit_show,Submit the selected village with Show.,Show action completes.
+PMFBY,1,open_homepage,Open PMFBY and wait for Calculate Now.,Calculate Now button is visible.
+PMFBY,2,open_calculator,Open the premium calculator.,Season selector is visible.
+PMFBY,3,select_season,Select the configured season.,Year selector is available.
+PMFBY,4,select_year,Select the configured crop year.,Scheme selector is available.
+PMFBY,5,select_scheme,Select the configured insurance scheme.,State selector is available.
+PMFBY,6,select_state,Select the configured state.,District selector is available.
+PMFBY,7,select_district,Select the configured district.,Crop selector is available.
+PMFBY,8,select_crop,Select the configured crop.,Area input is available.
+PMFBY,9,enter_area,Enter the configured cultivated area in hectares.,Check Premium button is available.
+PMFBY,10,calculate_premium,Submit the premium calculation.,Farmer premium result is visible.
+Janaushadhi,1,open_homepage,Open the Jan Aushadhi portal.,Locate Kendra button is visible.
+Janaushadhi,2,open_locate_kendra,"Dismiss the optional alert if present, then open Locate Kendra.",State selector is available.
+Janaushadhi,3,select_state,Select the configured state.,District selector is available.
+Janaushadhi,4,select_district,Select the configured district.,PIN-code input is available.
+Janaushadhi,5,enter_pin_code,Enter the configured PIN code.,Search button is available.
+Janaushadhi,6,search,Submit the Kendra search and allow results to settle.,Search completes; page body remains available.
+DIKSHA,1,open_homepage,Open DIKSHA using the configured persistent Chromium profile.,Login / Register link is visible.
+DIKSHA,2,click_login_register,Click Login / Register to enter the saved-session learning portal.,Board selector is expected to appear; this is where recent runs failed when the login page appeared.
+DIKSHA,3,open_board_select,Open the board selector.,CBSE option is visible.
+DIKSHA,4,select_board,Choose CBSE.,Medium selector is available.
+DIKSHA,5,open_medium_select,Open the medium selector.,English option is visible.
+DIKSHA,6,select_medium,Choose English.,Class selector is available.
+DIKSHA,7,open_class_select,Open the class selector.,Configured class option is visible.
+DIKSHA,8,select_class,Choose the configured class.,Subject selector is available.
+DIKSHA,9,open_subject_select,Open the subject selector.,Configured subject option is visible.
+DIKSHA,10,select_subject,Choose the configured subject.,Content-type selector is available; current measured workflow ends at this state.

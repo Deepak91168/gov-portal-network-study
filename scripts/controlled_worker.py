@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 from framework.controlled import CheckpointMeasurements, write_json
 from framework.portals import PORTALS
 from scripts.run_experiment import load_profile, run_once, run_payload
+from framework.timing import HOMEPAGE_TIMEOUT_ENV
 
 
 def main():
@@ -34,6 +35,10 @@ def main():
         write_json(path, state)
         return
     portal = PORTALS[job["portal"]]
+    if job.get("homepage_timeout_seconds") is not None:
+        os.environ[HOMEPAGE_TIMEOUT_ENV] = str(
+            round(float(job["homepage_timeout_seconds"]) * 1000)
+        )
     profile = load_profile(job["profile"])
     observed = {}
 

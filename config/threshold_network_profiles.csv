@@ -1,0 +1,8 @@
+condition,throughput_percentile,rtt_loss_percentile,download_mbps,upload_mbps,download_rtt_ms,upload_rtt_ms,download_loss_pct,upload_loss_pct
+P50,P50,P50 loss; live RTT,31.995752,7.113619,0,0,0.760459,0
+P1,P1,P50 loss; live RTT,0.172815,0.023676,0,0,0.760459,0
+P5,P5,P50 loss; live RTT,0.725219,0.076293,0,0,0.760459,0
+P10,P10,P50 loss; live RTT,1.881413,0.083146,0,0,0.760459,0
+P15,P15,P50 loss; live RTT,3.523161,0.096321,0,0,0.760459,0
+P20,P20,P50 loss; live RTT,5.737913,0.246500,0,0,0.760459,0
+P25,P25,P50 loss; live RTT,8.669390,0.614737,0,0,0.760459,0

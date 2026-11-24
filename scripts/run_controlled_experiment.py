@@ -8,7 +8,6 @@ import math
 import os
 import random
 import re
-import shlex
 import shutil
 import sys
 import time
@@ -32,6 +31,7 @@ SOURCE_FILES = (
     "framework/metrics.py", "framework/portals.py", "scripts/controlled_worker.py",
     "scripts/run_controlled_experiment.py", "scripts/run_experiment.py",
     "scripts/run_kmeans_experiment.py", "scripts/analyze_kmeans_experiment.py",
+    "scripts/run_threshold_experiment.py", "scripts/run_adaptive_threshold_experiment.py",
 )
 ZERO_SUCCESS_STOP_AFTER = 30
 PORTAL_REACHABILITY_TIMEOUT_SECONDS = 10
@@ -43,6 +43,7 @@ EXECUTION_CONDITION_ORDER = (
     "Very poor",
     "Extreme",
 )
+THRESHOLD_PROFILE_ORDER = ("P50", "P1", "P5", "P10", "P15", "P20", "P25")
 
 
 def now() -> str:
@@ -77,6 +78,14 @@ def close_logger(logger: logging.Logger) -> None:
     for handler in list(logger.handlers):
         handler.close()
         logger.removeHandler(handler)
+
+
+def concise_error(error: str | None) -> str:
+    """Return one useful terminal line while full diagnostics stay in process.log."""
+    if not error:
+        return "unspecified failure"
+    first_line = next((line.strip() for line in str(error).splitlines() if line.strip()), "")
+    return first_line.removeprefix("Error: ") or "unspecified failure"
 
 
 def source_fingerprint() -> dict:
@@ -114,12 +123,36 @@ def should_stop_after_zero_successes(requested_runs: int, runs: list[dict]) -> b
     )
 
 
+def consecutive_outcome(runs: list[dict], threshold: int | None) -> str | None:
+    if threshold is None or len(runs) < threshold:
+        return None
+    recent = runs[-threshold:]
+    if all(run["workflow_summary"]["success"] for run in recent):
+        return "pass"
+    if all(not run["workflow_summary"]["success"] for run in recent):
+        return "fail"
+    return None
+
+
 def order_scenarios_for_execution(scenarios):
     """Order conditions from the reference profile toward the harshest profile."""
     rank = {condition: index for index, condition in enumerate(EXECUTION_CONDITION_ORDER)}
     return sorted(
         scenarios,
         key=lambda scenario: rank.get(scenario.condition, len(rank)),
+    )
+
+
+def order_threshold_scenarios(scenarios):
+    """Run each independent direction from P50, then worst toward better."""
+    family_rank = {"D-THRESH": 0, "U-THRESH": 1}
+    profile_rank = {name: index for index, name in enumerate(THRESHOLD_PROFILE_ORDER)}
+    return sorted(
+        scenarios,
+        key=lambda scenario: (
+            family_rank.get(scenario.family, len(family_rank)),
+            profile_rank.get(scenario.condition.upper(), len(profile_rank)),
+        ),
     )
 
 
@@ -139,11 +172,12 @@ def portal_reachable(url: str, timeout: float = PORTAL_REACHABILITY_TIMEOUT_SECO
 def write_csv(path: Path, rows: list[dict]) -> None:
     columns = [
         "condition", "scenario", "family", "aliases", "download_mbps", "upload_mbps",
-        "rtt_ms", "download_loss_pct", "requested_runs", "completed_runs",
+        "rtt_ms", "download_loss_pct", "upload_loss_pct", "requested_runs", "completed_runs",
         "successful_runs", "failed_runs", "success_rate", "invalid_attempts",
         "stopped_early", "stopping_reason", "approximate_95pct_upper_success_rate",
         "mean_duration_ms", "median_duration_ms", "stddev_duration_ms",
         "min_duration_ms", "max_duration_ms", "status", "relative_directory",
+        "mean_failed_elapsed_ms", "median_failed_elapsed_ms",
     ]
     temporary = path.with_suffix(path.suffix + ".tmp")
     with temporary.open("w", newline="") as destination:
@@ -162,12 +196,14 @@ def scenario_row(record: dict, batch_directory: Path) -> dict:
     network = config.get("network", record["network"])
     runs = summary.get("runs", {})
     duration = summary.get("workflow", {}).get("duration_ms", {})
+    failed_elapsed = summary.get("workflow", {}).get("failed_elapsed_ms", {})
     early = summary.get("early_stopping", {})
     return {
         "condition": record["condition"], "scenario": record["name"],
         "family": record["family"], "aliases": ";".join(record["aliases"]),
         "download_mbps": network["download_mbps"], "upload_mbps": network["upload_mbps"],
         "rtt_ms": network["rtt_ms"], "download_loss_pct": network["download_loss_pct"],
+        "upload_loss_pct": network.get("upload_loss_pct", 0),
         "requested_runs": runs.get("requested", record["requested_runs"]),
         "completed_runs": runs.get("completed", 0), "successful_runs": runs.get("successful", 0),
         "failed_runs": runs.get("failed", 0), "success_rate": runs.get("success_rate", 0),
@@ -180,6 +216,8 @@ def scenario_row(record: dict, batch_directory: Path) -> dict:
         "mean_duration_ms": duration.get("mean"), "median_duration_ms": duration.get("median"),
         "stddev_duration_ms": duration.get("stddev"), "min_duration_ms": duration.get("min"),
         "max_duration_ms": duration.get("max"), "status": summary.get("status", "pending"),
+        "mean_failed_elapsed_ms": failed_elapsed.get("mean"),
+        "median_failed_elapsed_ms": failed_elapsed.get("median"),
         "relative_directory": record["relative_directory"],
     }
 
@@ -275,8 +313,10 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
         if network["link_format"]["mm_link_sha256"] != link_format["mm_link_sha256"]:
             raise RuntimeError(f"Mahimahi binary changed; cannot resume {record['name']}")
     else:
-        network = prepare_network(scenario, directory, manifest["base_rtt_ms"],
-                                  delivery_bytes=link_format["delivery_opportunity_bytes"])
+        network = prepare_network(
+            scenario, directory, manifest["base_rtt_ms"],
+            delivery_bytes=link_format["delivery_opportunity_bytes"],
+        )
         network["name"] = record["name"]
         network["family"] = record["family"]
         network["link_format"] = link_format
@@ -310,8 +350,13 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
             "timing_policy": "existing_IIT_actions_plus_controlled_cap",
             "inter_run_delay_seconds": [2, 10],
             "early_stopping": {
-                "enabled": manifest["runs"] > ZERO_SUCCESS_STOP_AFTER,
+                "enabled": (
+                    manifest["runs"] > ZERO_SUCCESS_STOP_AFTER
+                    or manifest.get("stop_after_consecutive") is not None
+                ),
                 "zero_success_threshold_valid_runs": ZERO_SUCCESS_STOP_AFTER,
+                "consecutive_outcome_threshold": manifest.get("stop_after_consecutive"),
+                "consecutive_outcome": None,
                 "stopped_early": False,
                 "stopping_reason": None,
                 "approximate_95pct_upper_success_rate": None,
@@ -320,8 +365,13 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
         runs, invalid_attempts = [], []
 
     early_stopping = experiment.setdefault("early_stopping", {
-        "enabled": manifest["runs"] > ZERO_SUCCESS_STOP_AFTER,
+        "enabled": (
+            manifest["runs"] > ZERO_SUCCESS_STOP_AFTER
+            or manifest.get("stop_after_consecutive") is not None
+        ),
         "zero_success_threshold_valid_runs": ZERO_SUCCESS_STOP_AFTER,
+        "consecutive_outcome_threshold": manifest.get("stop_after_consecutive"),
+        "consecutive_outcome": None,
         "stopped_early": False,
         "stopping_reason": None,
         "approximate_95pct_upper_success_rate": None,
@@ -370,20 +420,55 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
             "run_id": run_id, "run_number": run_number, "num_runs": manifest["runs"],
             "checkpoint": str(checkpoint), "host_namespace": os.readlink("/proc/self/ns/net"),
             "probe": probe,
+            "homepage_timeout_seconds": manifest.get("homepage_timeout_seconds"),
         })
         child = [sys.executable, "-m", "scripts.controlled_worker", str(job)]
         argv = command(network, binaries, child, run_directory / "link")
         write_json(run_directory / "command.json", {"argv": argv})
-        logger.info("[%s] Command: %s", run_id, shlex.join(argv))
+        if not probe:
+            logger.info(
+                "[Run %s/%s] Worker started | log=%s",
+                run_number, manifest["runs"],
+                (run_directory / "process.log").relative_to(directory),
+            )
+
+        reported_active = None
+        reported_steps = 0
+
+        def report_progress(current):
+            nonlocal reported_active, reported_steps
+            if probe:
+                return
+            payload = current.get("payload") or {}
+            steps = payload.get("steps") or []
+            while reported_steps < len(steps):
+                step = steps[reported_steps]
+                symbol = "SUCCESS" if step.get("success") else "FAILED"
+                logger.info(
+                    "[Run %s/%s] %s Step %02s %-28s | %.2f s",
+                    run_number, manifest["runs"], symbol, step.get("step_id", "?"),
+                    step.get("step_name", "unknown"),
+                    float(step.get("duration_ms") or 0) / 1000,
+                )
+                reported_steps += 1
+            active = current.get("active_step")
+            identity = (
+                (active.get("step_id"), active.get("step_name")) if active else None
+            )
+            if identity is not None and identity != reported_active:
+                logger.info(
+                    "[Run %s/%s] START   Step %02s %s",
+                    run_number, manifest["runs"], identity[0], identity[1],
+                )
+                reported_active = identity
+
         try:
             state, reason, code = supervise(argv, checkpoint, run_directory / "process.log",
-                                            cwd=ROOT, env=child_environment())
+                                            cwd=ROOT, env=child_environment(),
+                                            progress=report_progress)
         except KeyboardInterrupt:
             state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
             reason, code = "Interrupted", 130
-        output = (run_directory / "process.log").read_text(errors="replace")
-        if output:
-            logger.info("[%s] Worker output:\n%s", run_id, output.rstrip())
         return run_id, run_directory, state, reason, code
 
     logger.info("Scenario %s | condition=%s | family=%s | completed=%s/%s",
@@ -408,7 +493,24 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
         experiment["status"] = "running"
         experiment.pop("error", None)
         save()
+        early_outcome = (
+            consecutive_outcome(runs, manifest.get("stop_after_consecutive"))
+            if len(runs) < manifest["runs"] else None
+        )
+        if early_outcome:
+            threshold = manifest["stop_after_consecutive"]
+            early_stopping.update(
+                stopped_early=True,
+                consecutive_outcome=early_outcome,
+                stopping_reason=f"{early_outcome}_after_{threshold}_consecutive",
+            )
+            logger.info(
+                "Early stopping: %s after %s consecutive workflows",
+                early_outcome.upper(), threshold,
+            )
         for number in range(len(runs) + 1, manifest["runs"] + 1):
+            if early_stopping["stopped_early"]:
+                break
             if runs and runs[-1]["inter_run_delay_ms"] is None:
                 delay = random.uniform(2, 10)
                 logger.info("Waiting %.2f seconds before run %s", delay, number)
@@ -471,11 +573,31 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
                     )
             runs.append(payload)
             summary = workflow
-            logger.info("[Run %s/%s] %s | %.2f ms | failure step: %s", number, manifest["runs"],
-                        "SUCCESS" if summary["success"] else f"FAILED: {summary['error']}",
-                        summary["duration_ms"], summary["failure_step"])
+            status = "SUCCESS" if summary["success"] else "FAILED"
+            detail = "" if summary["success"] else f" | {concise_error(summary.get('error'))}"
+            logger.info(
+                "[Run %s/%s] %s | %.2f s | failure_step=%s%s | log=%s",
+                number, manifest["runs"], status, summary["duration_ms"] / 1000,
+                summary["failure_step"] or "-", detail,
+                (run_directory / "process.log").relative_to(directory),
+            )
             save()
-            if should_stop_after_zero_successes(manifest["runs"], runs):
+            early_outcome = (
+                consecutive_outcome(runs, manifest.get("stop_after_consecutive"))
+                if len(runs) < manifest["runs"] else None
+            )
+            if early_outcome:
+                threshold = manifest["stop_after_consecutive"]
+                early_stopping.update(
+                    stopped_early=True,
+                    consecutive_outcome=early_outcome,
+                    stopping_reason=f"{early_outcome}_after_{threshold}_consecutive",
+                )
+                logger.info(
+                    "Early stopping: %s after %s consecutive workflows",
+                    early_outcome.upper(), threshold,
+                )
+            elif should_stop_after_zero_successes(manifest["runs"], runs):
                 early_stopping.update(
                     stopped_early=True,
                     stopping_reason=(
@@ -504,10 +626,18 @@ def run_scenario(batch_directory: Path, manifest: dict, record: dict, scenario,
         logger.info("Scenario status: %s | completed runs: %s/%s | invalid attempts: %s",
                     experiment["status"], len(runs), manifest["runs"], len(invalid_attempts))
         if runs:
+            # Keep the research table in the scenario log without flooding the
+            # live terminal after every profile. Per-run details are already in
+            # runs/run_NNN/process.log.
+            summary_logger = configure_logger(
+                f"controlled-summary.{manifest['batch_id']}.{record['name']}",
+                directory / "experiment.log", console=False, portal=manifest["portal"],
+            )
             log_final_summary(
-                logger, record["name"], summary, runs,
+                summary_logger, record["name"], summary, runs,
                 ["measurements.json", "summary.json", "network.json", "experiment.log"],
             )
+            close_logger(summary_logger)
         close_logger(logger)
     batch_logger.info(
         "Scenario %s complete: %s/%s runs%s", record["name"], len(runs), manifest["runs"],
@@ -548,6 +678,8 @@ def new_batch(args, scenarios, binaries, link_format) -> tuple[Path, dict]:
     load_profile(str(profile))
     if args.study_design == "kmeans":
         scope = "kmeans-profiles"
+    elif args.study_design == "threshold":
+        scope = "throughput-thresholds"
     elif args.all:
         scope = "all-conditions"
     elif args.family:
@@ -593,11 +725,16 @@ def new_batch(args, scenarios, binaries, link_format) -> tuple[Path, dict]:
         "study_design": args.study_design,
         "started_at": now(), "ended_at": None, "updated_at": now(), "status": "created",
         "runs": args.runs, "preflight_only": args.preflight, "base_rtt_ms": args.base_rtt_ms,
+        "stop_after_consecutive": args.stop_after_consecutive,
+        "homepage_timeout_seconds": args.homepage_timeout_seconds,
         "unique_scenarios": len(records),
         "planned_workflows": 0 if args.preflight else len(records) * args.runs,
         "inputs": {"conditions": "inputs/network_conditions.csv",
                    "families": "inputs/network_scenarios.csv", "profile": "inputs/profile.yaml"},
-        "browser": {"name": portal.engine, "headless": portal.headless},
+        "browser": {
+            "name": portal.engine,
+            "headless": False if args.headed else portal.headless,
+        },
         "binaries": binaries, "link_format": link_format,
         "source_fingerprint": source_fingerprint(),
         "execution_condition_order": condition_order,
@@ -624,13 +761,25 @@ def main(argv=None):
     parser.add_argument("--conditions", type=Path, default=ROOT / "config/network_conditions.csv")
     parser.add_argument("--families", type=Path, default=ROOT / "config/network_scenarios.csv")
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
-    parser.add_argument("--study-design", choices=("percentile", "kmeans"),
+    parser.add_argument("--study-design", choices=("percentile", "kmeans", "threshold"),
                         default="percentile", help=argparse.SUPPRESS)
     parser.add_argument("--runs", type=int, default=NUM_RUNS,
                         help=("Maximum valid workflows per scenario; when N > 30, zero "
                               "successes after 30 triggers early stopping (NUM_RUNS or 10)"))
+    parser.add_argument(
+        "--stop-after-consecutive", type=int,
+        help="Stop after this many consecutive successful or failed workflows",
+    )
     parser.add_argument("--base-rtt-ms", type=float,
                         help="Measured unshaped RTT reference; omitted means added RTT")
+    parser.add_argument(
+        "--homepage-timeout-seconds", type=float,
+        help="Optional controlled-run homepage navigation limit; saved in the batch manifest",
+    )
+    parser.add_argument(
+        "--headed", action="store_true",
+        help="Show the browser for this new batch; the portal default remains unchanged",
+    )
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--scenario", action="append", help="Scenario or alias from --list; repeatable")
     selection.add_argument("--family", action="append", help="Family from --list; repeatable")
@@ -641,8 +790,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.runs < 1:
         parser.error("--runs must be positive")
+    if args.stop_after_consecutive is not None and (
+        args.stop_after_consecutive < 2 or args.stop_after_consecutive >= args.runs
+    ):
+        parser.error("--stop-after-consecutive must be at least 2 and less than --runs")
+    if args.resume and args.headed:
+        parser.error("--resume uses the browser mode saved in the batch manifest")
     if args.base_rtt_ms is not None and (not math.isfinite(args.base_rtt_ms) or args.base_rtt_ms < 0):
         parser.error("--base-rtt-ms must be finite and nonnegative")
+    if args.homepage_timeout_seconds is not None and (
+        not math.isfinite(args.homepage_timeout_seconds)
+        or args.homepage_timeout_seconds <= 0
+    ):
+        parser.error("--homepage-timeout-seconds must be finite and positive")
     all_scenarios = load_scenarios(args.conditions, args.families)
     if args.list:
         print("Scenario                       Down Mbps  Up Mbps   RTT ms  Down loss %   Aliases")
@@ -667,6 +827,8 @@ def main(argv=None):
             scenarios = selected_scenarios(args, all_scenarios)
         except ValueError as exc:
             parser.error(str(exc))
+        if args.study_design == "threshold":
+            scenarios = order_threshold_scenarios(scenarios)
         batch_directory, manifest = new_batch(args, scenarios, binaries, link_format)
 
     scenario_map = {alias: scenario for scenario in scenarios for alias in scenario.aliases}

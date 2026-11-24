@@ -58,7 +58,7 @@ PORTALS = {
         DikshaPortal.base_url,
         run_textbook_search,
         "config/profiles/diksha.yaml",
-        headless=False,
+        headless=True,
         engine="chromium",
         persistent_profile="~/.playwright_profiles/diksha_chromium",
     ),

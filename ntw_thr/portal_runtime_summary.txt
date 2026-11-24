@@ -1,0 +1,14 @@
+END-TO-END PORTAL WORKFLOW RUNTIME
+Average total flow time is measured from workflow start to workflow completion.
+P50 columns use successful flows only. All-profile elapsed includes failed attempts
+using their recorded elapsed time; totals exclude setup, pauses, and inter-run overhead.
+
+Portal                P50 DL s (n)    P50 UL s (n)    Attempts / pass   Mean attempt s   Total flow min
+--------------------------------------------------------------------------------------------------------
+myScheme                 24.75 (5)       17.96 (5)      90 / 61                   67.27           100.90
+Agmarknet                19.03 (5)        9.50 (5)      60 / 55                   46.14            46.14
+JJM                      31.35 (5)       34.75 (5)      70 / 43                   49.65            57.93
+PMFBY                    48.22 (5)       23.45 (5)      90 / 68                   80.01           120.02
+Janaushadhi              19.57 (5)       32.35 (5)      90 / 68                   80.52           120.78
+DIKSHA                   13.70 (5)         N/A (0)      35 / 14                   23.16            13.51
+ALL PORTALS             26.10 (30)      23.60 (25)     435 / 309                  63.35           459.29

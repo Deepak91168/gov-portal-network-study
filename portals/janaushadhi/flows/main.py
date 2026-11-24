@@ -1,13 +1,13 @@
 """Implement the Jan Aushadhi Kendra-locator workflow in this module."""
 
-import re
-
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Locator, Page
 
 from framework.metrics import WorkflowMeasurements
+from framework.timing import homepage_timeout_ms
 from portals.janaushadhi.portal import JanaushadhiPortal
 from portals.janaushadhi.selectors import (
+    CLOSE_BUTTON_NAME,
     DISTRICT_SELECT,
     LOCATE_KENDRA_BUTTON_NAME,
     PIN_CODE_SPINBUTTON_NAME,
@@ -38,7 +38,7 @@ def run_kendra_lookup(
         lambda: page.goto(
             JanaushadhiPortal.base_url,
             wait_until="domcontentloaded",
-            timeout=240_000,
+            timeout=homepage_timeout_ms(),
         ),
         locate_kendra,
         navigation=True,
@@ -89,7 +89,9 @@ def run_kendra_lookup(
 def _dismiss_popup_and_click(page: Page, locate_kendra: Locator) -> None:
     # The fraud-alert popup may or may not appear; it must not fail the step.
     try:
-        close_button = page.get_by_role("button").filter(has_text=re.compile(r"^$")).nth(1)
+        close_button = page.get_by_role(
+            "button", name=CLOSE_BUTTON_NAME, exact=True
+        )
         close_button.wait_for(state="visible", timeout=POPUP_TIMEOUT_MS)
         close_button.click()
     except PlaywrightError:

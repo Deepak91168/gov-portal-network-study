@@ -1,6 +1,7 @@
 import time
 
 from framework.metrics import WorkflowMeasurements
+from framework.timing import homepage_timeout_ms
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Locator, Page
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
@@ -30,7 +31,7 @@ def run_scheme_discovery(
         lambda: page.goto(
             MyGovSchemePortal.base_url,
             wait_until="domcontentloaded",
-            timeout=240_000,
+            timeout=homepage_timeout_ms(),
         ),
         find_schemes_button,
         navigation=True,

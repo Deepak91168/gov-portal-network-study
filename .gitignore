@@ -21,6 +21,7 @@ env/
 # Generated experiment output
 results/
 results_kmean_profiles/
+results_threshold_profiles/
 verdict/
 slides/
 logs/

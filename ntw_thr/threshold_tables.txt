@@ -1,0 +1,138 @@
+GOVERNMENT PORTAL NETWORK THRESHOLDS
+Source study: adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56
+
+MAIN RESULT
+Thresholds differ by portal and direction. Among portals with usable threshold
+results, JJM had the highest observed pass-side rates: 2.858 Mbps download and
+0.188 Mbps upload. These are cautious planning points, not universal cutoffs.
+
+COARSE PROFILE TREND (five portals with usable threshold bounds)
+
++---------+-------------------------+-----------------------+------------------------+
+| Profile | Download rate (Mbps)    | Download pass results | Upload pass results   |
++---------+-------------------------+-----------------------+------------------------+
+| P50     | 31.995752                | 5/5                   | 5/5                    |
+| P25     | 8.669390                 | 5/5                   | 5/5                    |
+| P20     | 5.737913                 | 5/5                   | 5/5                    |
+| P10     | 1.881413                 | 4/5                   | 4/5                    |
+| P5      | 0.725219                 | 4/4 tested            | 4/4 tested             |
+| P1      | 0.172815                 | 1/4 tested            | 1/4 tested             |
++---------+-------------------------+-----------------------+------------------------+
+
+Profile ladder upload rates (Mbps):
+  P50 7.113619 | P25 0.614737 | P20 0.246500 | P15 0.096321
+  P10 0.083146 | P5 0.076293 | P1 0.023676
+P15 was present in the profile table but was not tested in the coarse experiment.
+P5 and P1 coverage is lower because adaptive testing stopped after failures.
+
+PER-PORTAL OBSERVED FAIL/PASS RANGES
+"Fail point" and "pass point" are the adaptive layer-2 bracket. For Agmarknet,
+all tested points passed, so its failure boundary is below the tested range.
+
++--------------+----------+------------------------------+------------------------------+--------------------+
+| Portal       | Direction| Observed fail point (Mbps)   | Observed pass point (Mbps)   | Result             |
++--------------+----------+------------------------------+------------------------------+--------------------+
+| myScheme     | Download | 0.354018 (1/5 pass)          | 0.423532 (5/5 pass)          | Refined bracket    |
+| myScheme     | Upload   | 0.042501 (1/5 pass)          | 0.049195 (3/5 pass)          | Refined bracket    |
+| Agmarknet    | Download | Not found                    | 0.172815 (4/5 pass)          | Below tested range |
+| Agmarknet    | Upload   | Not found                    | 0.023676 (4/5 pass)          | Below tested range |
+| JJM          | Download | 2.486289 (0/5 pass)          | 2.858152 (3/5 pass)          | Refined bracket    |
+| JJM          | Upload   | 0.163993 (1/5 pass)          | 0.187855 (3/5 pass)          | Refined bracket    |
+| PMFBY        | Download | 0.354018 (1/5 pass)          | 0.423532 (5/5 pass)          | Refined bracket    |
+| PMFBY        | Upload   | 0.027405 (2/5 pass)          | 0.031721 (3/5 pass)          | Refined bracket    |
+| Janaushadhi  | Download | 0.354018 (2/5 pass)          | 0.423532 (4/5 pass)          | Refined bracket    |
+| Janaushadhi  | Upload   | 0.027405 (2/5 pass)          | 0.031721 (5/5 pass)          | Refined bracket    |
+| DIKSHA       | Download | Not established              | 5.737913 (4/5 pass)          | Inconclusive       |
+| DIKSHA       | Upload   | Not established              | None                         | Inconclusive       |
++--------------+----------+------------------------------+------------------------------+--------------------+
+
+INTERPRETATION AND LIMITATIONS
+- DIKSHA failures are excluded from network-threshold inference: runs timed out
+  at its login/board-selector UI, with one run also reporting
+  ERR_NETWORK_CHANGED. Its failure boundary was not established.
+- A pass/fail bracket is an observed transition band, not a guaranteed cutoff.
+  Outcomes near thresholds varied between runs.
+- Most decisions used five valid workflows and a 3/5 majority rule.
+- Throughput was varied in one direction at a time; the opposite direction
+  remained at its P50 rate.
+- Added RTT was 0 ms (native/live RTT remained); download loss was fixed at
+  0.760459%; upload loss was 0%.
+
+DIKSHA saved outcomes are included directly in the six-portal plots, including
+its 5/5 download P50/P25 passes, 4/5 download P20 pass, recorded download
+failures, and recorded upload failures. The upload P50 run has no successful
+workflow duration, so DIKSHA upload slowdown relative to P50 is unavailable.
+For threshold-bound inference, retain the original DIKSHA inconclusive status:
+its failures mostly stopped at the login/board-selector UI.
+
+END-TO-END WORKFLOW RUNTIME
+The study contains 95 portal/direction/profile conditions and 435 completed
+workflow attempts: 309 successful and 126 failed. Recorded flow durations sum
+to 459.29 minutes (7 h 39 min), including timed failures but excluding setup,
+pauses, and inter-run overhead. Study wall-clock span was 9 h 50 min 27 s.
+
+P50 columns are average end-to-end duration in seconds among successful runs.
+The final column is cumulative measured flow elapsed across all tested profiles.
+
++--------------+----------------+----------------+------------------+----------------+----------------+
+| Portal       | P50 DL avg (n) | P50 UL avg (n) | Attempts/success | Avg attempt (s)| Total flow (min)|
++--------------+----------------+----------------+------------------+----------------+----------------+
+| myScheme     | 24.75 (5)      | 17.96 (5)      | 90 / 61          | 67.27          | 100.90         |
+| Agmarknet    | 19.03 (5)      | 9.50 (5)       | 60 / 55          | 46.14          | 46.14          |
+| JJM          | 31.35 (5)      | 34.75 (5)      | 70 / 43          | 49.65          | 57.93          |
+| PMFBY        | 48.22 (5)      | 23.45 (5)      | 90 / 68          | 80.01          | 120.02         |
+| Janaushadhi  | 19.57 (5)      | 32.35 (5)      | 90 / 68          | 80.52          | 120.78         |
+| DIKSHA       | 13.70 (5)      | N/A (0)        | 35 / 14          | 23.16          | 13.51          |
+| ALL PORTALS  | 26.10 (30)     | 23.60 (25)     | 435 / 309        | 63.35          | 459.29         |
++--------------+----------------+----------------+------------------+----------------+----------------+
+
+SEPARATE K-MEANS PROFILE STUDY: WORKFLOW TIMES
+These D1/D2/D3/U1/U2 observations are from the September 17 saved K-means
+profile study, not from the November adaptive threshold scan above. The
+machine-readable table includes mean and median durations plus run counts:
+  kmeans_profile_comparison/kmeans_profile_flow_times.md
+
+The values below retain the raw median view (successful/completed runs).
++--------------+--------------------+--------------------+--------------------+--------------------+--------------------+
+| Portal       | D1                 | D2                 | D3                 | U1                 | U2                 |
++--------------+--------------------+--------------------+--------------------+--------------------+--------------------+
+| myScheme     | 29.0s (5/5)        | 32.4s (5/5)        | 69.9s (5/5)        | 36.8s (5/5)        | 33.4s (5/5)        |
+| Agmarknet    | 11.7s (5/5)        | 21.0s (5/5)        | 93.4s (5/5)        | 48.6s (5/5)        | 76.3s (5/5)        |
+| JJM          | 42.1s (5/5)        | 48.7s (5/5)        | 94.2s (2/5)        | 43.0s (5/5)        | 49.4s (5/5)        |
+| PMFBY        | 30.8s (5/5)        | 34.2s (5/5)        | 91.8s (5/5)        | 46.4s (5/5)        | 66.9s (5/5)        |
+| Janaushadhi  | 34.9s (5/5)        | 22.1s (5/5)        | 82.0s (5/5)        | 43.3s (5/5)        | 52.3s (5/5)        |
+| DIKSHA       | 24.7s (5/5)        | 25.4s (4/5)        | 24.4s (4/5)        | 31.7s (5/5)        | 26.3s (4/5)        |
++--------------+--------------------+--------------------+--------------------+--------------------+--------------------+
+
+Companion plots are based on measured D1/D2/D3/U1/U2 study summaries:
+  plots/kmeans_profiles/overview/
+  plots/kmeans_profiles/workflow_time/
+  plots/kmeans_profiles/step_timing/
+  kmeans_profile_comparison/kmeans_profile_runtime_summary.csv
+
+Detailed machine-readable data:
+  threshold_ranges.csv
+  profile_observations.csv
+  tested_network_profiles.csv
+
+Six-portal plots and precise workflow-step duties:
+  plots/adaptive_threshold/overview/
+  plots/adaptive_threshold/flow_time/
+  plots/adaptive_threshold/step_timing/combined/
+  plots/adaptive_threshold/step_timing/download/
+  plots/adaptive_threshold/step_timing/upload/
+  flow_completion_times.txt (mean end-to-end time for every portal/profile flow)
+  flow_completion_times.md
+  flow_completion_times.csv
+  step_profile_averages_and_slowdown.csv
+  portal_runtime_summary.txt
+  portal_runtime_summary.csv
+  workflow_step_duties.txt
+  workflow_step_duties.csv
+
+All figures are 300-dpi PNG with matching vector PDFs and use saved experiment
+outcomes and summaries only. No synthetic data or new experiments are used.
+Step timings use arithmetic means of successful samples; step slowdown is each
+profile's mean divided by that same step's P50 mean. Missing successful timings
+and baselines remain unavailable, not imputed. Throughput figures use linear
+numeric axes; step numbers follow the actual portal workflow order.

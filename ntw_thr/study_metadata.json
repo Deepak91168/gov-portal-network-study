@@ -1,0 +1,59 @@
+{
+  "source_study_id": "adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+  "source_study_status": "completed",
+  "source_started_at": "2026-11-06T10:46:56+05:30",
+  "source_ended_at": "2026-11-06T20:37:23+05:30",
+  "source_study_directory": "/home/deepaksingh/Documents/gov-portal-network-study/results_threshold_profiles/adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+  "portals": [
+    "myscheme",
+    "agmarknet",
+    "jjm_citizen_corner",
+    "pmfby",
+    "janaushadhi",
+    "diksha"
+  ],
+  "directions": [
+    "download",
+    "upload"
+  ],
+  "profile_count": 95,
+  "network_constraints": {
+    "throughput": "profiled",
+    "rtt": "native_live_network",
+    "download_packet_loss": "P50 independent packet-drop probability",
+    "upload_packet_loss": "not emulated"
+  },
+  "decision_rule": {
+    "scope": "Default for portals without a portal_run_policies override",
+    "pass": "at least 3/5 workflows complete",
+    "fail": "at most 2/5 workflows complete",
+    "duration_is_not_a_failure_criterion": true
+  },
+  "layer1": {
+    "method": "best-to-worst percentile scan stopping after first majority failure",
+    "profile_order_best_to_worst": [
+      "P50",
+      "P25",
+      "P20",
+      "P10",
+      "P5",
+      "P1"
+    ],
+    "profile_order_low_to_high": [
+      "P1",
+      "P5",
+      "P10",
+      "P20",
+      "P25",
+      "P50"
+    ],
+    "maximum_profiles_per_direction": 6
+  },
+  "layer2": {
+    "method": "adaptive geometric midpoint search within the Layer 1 bounds",
+    "maximum_profiles_per_direction": 3
+  },
+  "diksha_caveat": "Later DIKSHA headless profiles repeatedly failed at the login/board selector; those failures are not interpreted as throughput failures. The DIKSHA threshold is therefore inconclusive, despite valid successful points in download.",
+  "source_results": "profile_observations.csv",
+  "source_bounds": "threshold_ranges.csv"
+}

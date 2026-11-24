@@ -203,6 +203,9 @@ def create_summary(
     successful_workflows = [
         summary for summary in workflow_summaries if summary["success"]
     ]
+    failed_workflows = [
+        summary for summary in workflow_summaries if not summary["success"]
+    ]
     successful_steps: Dict[str, List[float]] = {}
     step_records: Dict[str, List[Dict[str, Any]]] = {}
     for run in runs:
@@ -306,6 +309,14 @@ def create_summary(
                 ]
             )
             if successful_workflows
+            else {},
+            # Failed elapsed time is diagnostic censoring information, not a
+            # workflow-completion duration.  Keep it separate so downstream
+            # summaries cannot accidentally mix the two populations.
+            "failed_elapsed_ms": numeric_stats(
+                [float(summary["duration_ms"]) for summary in failed_workflows]
+            )
+            if failed_workflows
             else {},
             "steps_attempted": (
                 numeric_stats(
@@ -896,11 +907,17 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=NUM_RUNS,
                         help="Workflow repetitions (NUM_RUNS or 10)")
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
+    parser.add_argument(
+        "--headed",
+        action="store_true",
+        help="Show the browser for this invocation without changing the portal default",
+    )
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be positive")
 
     portal = PORTALS[args.portal]
+    headless = False if args.headed else portal.headless
     profile_path = (args.profile or ROOT / portal.profile).resolve()
     profile = load_profile(str(profile_path))
     experiment_id, started_at, experiment_directory = new_experiment(
@@ -915,7 +932,7 @@ def main() -> None:
     logger.info("Portal: %s", args.portal)
     logger.info("URL: %s", portal.url)
     logger.info("Profile: %s", profile_path)
-    logger.info("Browser mode: %s", "headless" if portal.headless else "headed")
+    logger.info("Browser mode: %s", "headless" if headless else "headed")
     network_quality_path.write_text(
         json.dumps(
             measure_network_quality(
@@ -937,7 +954,7 @@ def main() -> None:
             run_results.append(run_once(
                 playwright, profile, run_id, logger,
                 flow=portal.flow,
-                headless=portal.headless,
+                headless=headless,
                 run_number=run_number,
                 num_runs=args.runs,
                 browser_engine=portal.engine,
@@ -966,7 +983,7 @@ def main() -> None:
                 run_results,
                 portal_name=args.portal,
                 requested_runs=args.runs,
-                headless=portal.headless,
+                headless=headless,
                 browser=portal.engine,
             )
             if run_number < args.runs:
@@ -995,7 +1012,7 @@ def main() -> None:
                     run_results,
                     portal_name=args.portal,
                     requested_runs=args.runs,
-                    headless=portal.headless,
+                    headless=headless,
                     browser=portal.engine,
                 )
     ended_at = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -1007,7 +1024,7 @@ def main() -> None:
         run_results,
         portal_name=args.portal,
         requested_runs=args.runs,
-        headless=portal.headless,
+        headless=headless,
         browser=portal.engine,
     )
     summary = create_summary(

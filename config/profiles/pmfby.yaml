@@ -2,9 +2,9 @@
 # in the value attribute); keep them exact as recorded from
 # playground/pmfby.py so select_option() matches.
 season_option_value: 01///Kharif
-year_option_value: "2025"
+year_option_value: "2024"
 scheme_option_value: 04///Pradhan Mantri Fasal Bima Yojana
-state_option_value: A3E1E1AD-A0F1-41F1-B557-741769808B77///UTTAR PRADESH
-district_option_value: 43D52064-815B-4BC6-8C4B-15A7F19AF6CE
-crop_option_value: 6EBA253F-5001-436D-A73E-95551CEF7C25///Pearl Millet (Bajra)///1
-area_hectares: "5"
+state_option_value: 2F3DE245-46E6-4C4D-9297-C0B23C803B15///CHHATTISGARH
+district_option_value: 1295BFC3-7381-4110-86EB-1FAEABFC63FD
+crop_option_value: 875E34A6-DCA3-4214-90D7-A9ABF0373B6B///Maize (Makka)///1
+area_hectares: "1"

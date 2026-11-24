@@ -1,0 +1,3 @@
+family,vary_download_throughput,vary_upload_throughput,rtt_source,vary_download_loss
+D-THRESH,true,false,download,false
+U-THRESH,false,true,upload,false
