@@ -1,0 +1,11 @@
+app,step_number,step
+damini,1,open_application
+damini,2,wait_for_homepage
+damini,3,wait_for_lightning_status
+mausam,1,open_application
+mausam,2,wait_for_homepage
+mausam,3,wait_for_location
+mausam,4,wait_for_temperature
+mausam,5,open_menu
+mausam,6,open_lightning
+mausam,7,wait_for_lightning_view

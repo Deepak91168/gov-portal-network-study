@@ -1,0 +1,51 @@
+{
+  "study_id": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+  "study_design": "mobile_adaptive_threshold",
+  "status": "completed",
+  "started_at": "2026-11-25T01:19:07+05:30",
+  "ended_at": "2026-11-25T01:24:51.048+05:30",
+  "apps": [
+    "damini",
+    "mausam"
+  ],
+  "runs": 1,
+  "profiles": [
+    "P50",
+    "P25",
+    "P20",
+    "P10",
+    "P5",
+    "P1"
+  ],
+  "directions": [
+    "download",
+    "upload"
+  ],
+  "workflow_timeout_seconds": 120,
+  "inter_run_delay_seconds": 2,
+  "avd": "Pixel_6a",
+  "serial": "emulator-5554",
+  "headed": false,
+  "refinement_profiles": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "decision_rule": "one workflow: success=pass, failure=fail",
+  "execution": "one emulator launch; sequential profiles; stop coarse scan at first failure",
+  "app_state_policy": "preserved; application data and caches are not cleared between runs",
+  "traffic_scope": "Mahimahi event deltas include all emulator TCP traffic during each workflow window; workflow timings and success states are application-specific",
+  "network_path": "Android emulator built-in all-TCP HTTP proxy -> host inherited socket -> proxy worker inside Mahimahi -> live/upstream network",
+  "emulator_was_running": true,
+  "link_format": {
+    "delivery_opportunity_bytes": 1504,
+    "probe_opportunities": [
+      "34 # 1504",
+      "35 # 1504",
+      "36 # 1504",
+      "37 # 1504",
+      "38 # 1504"
+    ],
+    "mm_link_sha256": "8a4d55e7756abb1126060a9e2fbfe5dedc344bbf59c6c803529b21e17f486541"
+  }
+}

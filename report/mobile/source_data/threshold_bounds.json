@@ -1,0 +1,61 @@
+{
+  "bounds": [
+    {
+      "app": "damini",
+      "direction": "download",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 31.995752,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "status": "below_tested_range",
+      "coarse_profiles_tested": [
+        "P50",
+        "P25",
+        "P20",
+        "P10",
+        "P5",
+        "P1"
+      ],
+      "refinements": [],
+      "failure_profile": null,
+      "failure_throughput_mbps": null,
+      "success_profile": "P1",
+      "success_throughput_mbps": 0.023676
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 31.995752,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 7.113619,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    }
+  ]
+}

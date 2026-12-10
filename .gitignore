@@ -22,6 +22,7 @@ env/
 results/
 results_kmean_profiles/
 results_threshold_profiles/
+results_mobile_threshold_profiles/
 verdict/
 slides/
 logs/
@@ -38,3 +39,10 @@ assets/traces/
 # Generated research artifacts
 kmeans_n5_run.log
 *.zip
+
+# Additional local run destinations and credentials
+results_*/
+.playwright_profiles/
+*.log
+.env.*
+!.env.example

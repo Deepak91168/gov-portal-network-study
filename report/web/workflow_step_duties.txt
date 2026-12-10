@@ -1,0 +1,171 @@
+PORTAL WORKFLOW STEP DUTIES
+Duties and completion checks are derived from the registered Playwright flows.
+A step is recorded successful only after its action and expected-state check complete.
+
+MYSCHEME (13 steps)
+-----------------------
+Step 1: open_homepage
+  Duty: Open myScheme and wait for the Find Schemes entry point.
+  Success check: Find Schemes For You button is visible.
+Step 2: start_discovery
+  Duty: Start the recommendation questionnaire; allow bounded client hydration/retries.
+  Success check: Gender answer option becomes visible.
+Step 3: select_gender
+  Duty: Choose the configured gender.
+  Success check: Age combobox becomes available.
+Step 4: select_age
+  Duty: Choose the configured age and advance the questionnaire.
+  Success check: Next combobox/question is available.
+Step 5: select_state
+  Duty: Choose the configured state and advance.
+  Success check: Configured location option is visible.
+Step 6: select_location
+  Duty: Choose the configured district/location and advance.
+  Success check: Category option is visible.
+Step 7: select_category
+  Duty: Choose the configured category/caste and advance.
+  Success check: Disability question is visible.
+Step 8: select_disability
+  Duty: Answer the disability question.
+  Success check: Minority question is visible.
+Step 9: select_minority
+  Duty: Answer the minority question and advance.
+  Success check: Student question is visible.
+Step 10: select_student
+  Duty: Answer the student question and advance.
+  Success check: Below-poverty-line (BPL) question is visible.
+Step 11: select_bpl
+  Duty: Answer the BPL question.
+  Success check: Family-income field is visible.
+Step 12: submit_answers
+  Duty: Enter configured family and guardian incomes, then submit the questionnaire.
+  Success check: First recommended scheme is visible.
+Step 13: open_recommended_scheme
+  Duty: Open the first recommended scheme.
+  Success check: Navigation completes and the destination page is available.
+
+AGMARKNET (5 steps)
+------------------------
+Step 1: open_homepage
+  Duty: Open AGMARKNET and wait for the state-filter control.
+  Success check: State-filter button is visible.
+Step 2: open_state_filter
+  Duty: Open the state filter.
+  Success check: All States option is visible.
+Step 3: clear_all_states
+  Duty: Choose All States to clear the preselected state set.
+  Success check: State checkbox is available.
+Step 4: select_state
+  Duty: Select the first state checkbox after clearing the defaults.
+  Success check: Fetch button is visible.
+Step 5: submit_query
+  Duty: Submit the state query.
+  Success check: Expected CAPTCHA/error-boundary response is visible.
+
+JJM (6 steps)
+------------------
+Step 1: open_homepage
+  Duty: Open JJM Citizen Corner.
+  Success check: State selector is visible.
+Step 2: select_state
+  Duty: Select the configured state and wait for its district option to load.
+  Success check: Configured district option is attached.
+Step 3: select_district
+  Duty: Select the configured district.
+  Success check: Village autocomplete input is available.
+Step 4: search_village
+  Duty: Type the configured village query with sequential key events.
+  Success check: Village autocomplete table appears.
+Step 5: select_village_suggestion
+  Duty: Click the first visible autocomplete suggestion.
+  Success check: Village input is populated and Show button is available.
+Step 6: submit_show
+  Duty: Submit the selected village with Show.
+  Success check: Show action completes.
+
+PMFBY (10 steps)
+--------------------
+Step 1: open_homepage
+  Duty: Open PMFBY and wait for Calculate Now.
+  Success check: Calculate Now button is visible.
+Step 2: open_calculator
+  Duty: Open the premium calculator.
+  Success check: Season selector is visible.
+Step 3: select_season
+  Duty: Select the configured season.
+  Success check: Year selector is available.
+Step 4: select_year
+  Duty: Select the configured crop year.
+  Success check: Scheme selector is available.
+Step 5: select_scheme
+  Duty: Select the configured insurance scheme.
+  Success check: State selector is available.
+Step 6: select_state
+  Duty: Select the configured state.
+  Success check: District selector is available.
+Step 7: select_district
+  Duty: Select the configured district.
+  Success check: Crop selector is available.
+Step 8: select_crop
+  Duty: Select the configured crop.
+  Success check: Area input is available.
+Step 9: enter_area
+  Duty: Enter the configured cultivated area in hectares.
+  Success check: Check Premium button is available.
+Step 10: calculate_premium
+  Duty: Submit the premium calculation.
+  Success check: Farmer premium result is visible.
+
+JANAUSHADHI (6 steps)
+--------------------------
+Step 1: open_homepage
+  Duty: Open the Jan Aushadhi portal.
+  Success check: Locate Kendra button is visible.
+Step 2: open_locate_kendra
+  Duty: Dismiss the optional alert if present, then open Locate Kendra.
+  Success check: State selector is available.
+Step 3: select_state
+  Duty: Select the configured state.
+  Success check: District selector is available.
+Step 4: select_district
+  Duty: Select the configured district.
+  Success check: PIN-code input is available.
+Step 5: enter_pin_code
+  Duty: Enter the configured PIN code.
+  Success check: Search button is available.
+Step 6: search
+  Duty: Submit the Kendra search and allow results to settle.
+  Success check: Search completes; page body remains available.
+
+DIKSHA (10 steps)
+---------------------
+Step 1: open_homepage
+  Duty: Open DIKSHA using the configured persistent Chromium profile.
+  Success check: Login / Register link is visible.
+Step 2: click_login_register
+  Duty: Click Login / Register to enter the saved-session learning portal.
+  Success check: Board selector is expected to appear; this is where recent runs failed when the login page appeared.
+Step 3: open_board_select
+  Duty: Open the board selector.
+  Success check: CBSE option is visible.
+Step 4: select_board
+  Duty: Choose CBSE.
+  Success check: Medium selector is available.
+Step 5: open_medium_select
+  Duty: Open the medium selector.
+  Success check: English option is visible.
+Step 6: select_medium
+  Duty: Choose English.
+  Success check: Class selector is available.
+Step 7: open_class_select
+  Duty: Open the class selector.
+  Success check: Configured class option is visible.
+Step 8: select_class
+  Duty: Choose the configured class.
+  Success check: Subject selector is available.
+Step 9: open_subject_select
+  Duty: Open the subject selector.
+  Success check: Configured subject option is visible.
+Step 10: select_subject
+  Duty: Choose the configured subject.
+  Success check: Content-type selector is available; current measured workflow ends at this state.

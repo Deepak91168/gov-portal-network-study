@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-11-25T10:55:42+05:30",
+  "source_study_id": "adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+  "source_study_status": "completed",
+  "source_study": "/home/deepaksingh/Documents/gov-portal-network-study/results_threshold_profiles/adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+  "data_basis": "Saved experimental outcomes and summaries only; all six portals are plotted as observed.",
+  "profile_results_count": 95,
+  "figures": [
+    "plots/adaptive_threshold/overview/01_coarse_profile_success_heatmap.png",
+    "plots/adaptive_threshold/overview/02_p50_total_flow_runtime.png",
+    "plots/adaptive_threshold/overview/03_observed_threshold_brackets.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_myscheme.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_agmarknet.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_jjm_citizen_corner.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_pmfby.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_janaushadhi.png",
+    "plots/adaptive_threshold/flow_time/flow_time_by_network_profile_diksha.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_myscheme.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_myscheme_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_myscheme_upload.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_agmarknet.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_agmarknet_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_agmarknet_upload.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_jjm_citizen_corner.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_jjm_citizen_corner_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_jjm_citizen_corner_upload.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_pmfby.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_pmfby_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_pmfby_upload.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_janaushadhi.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_janaushadhi_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_janaushadhi_upload.png",
+    "plots/adaptive_threshold/step_timing/combined/step_average_and_slowdown_diksha.png",
+    "plots/adaptive_threshold/step_timing/download/step_profile_diksha_download.png",
+    "plots/adaptive_threshold/step_timing/upload/step_profile_diksha_upload.png"
+  ],
+  "vector_pdf_figures": [],
+  "figure_dpi": 300,
+  "figure_font_policy": "Report bundle contains 300-DPI PNG figures only.",
+  "step_duty_files": [
+    "workflow_step_duties.csv",
+    "workflow_step_duties.txt"
+  ],
+  "runtime_summary_files": [
+    "portal_runtime_summary.csv",
+    "portal_runtime_summary.txt"
+  ],
+  "flow_completion_table_files": [
+    "flow_completion_times.csv",
+    "flow_completion_times.md",
+    "flow_completion_times.txt"
+  ],
+  "step_timing_data_file": "step_profile_averages_and_slowdown.csv",
+  "step_timing_rows": 687,
+  "step_duration_basis": "Arithmetic mean duration of successful step samples within each profile; missing values are not imputed.",
+  "slowdown_basis": "Profile mean duration for a step divided by the same portal/direction/step P50 mean; step timing is independent of whole-workflow success.",
+  "runtime_basis": "Profile summary means weighted by successful or failed run counts. Total recorded workflow elapsed includes failed attempts but excludes setup, pauses, and inter-run overhead.",
+  "flow_completion_time_basis": "Per-profile mean and median workflow duration among successful workflows only; per-cell counts show successful/completed workflows. Failed attempts are not assigned completion times.",
+  "threshold_plot_basis": "Shaded per-portal failure-side region ends at the adaptive fail bound; R1/R2/R3 outcomes and successful/completed counts are individually labeled. The shading is an observed experimental bracket, not a guarantee of monotonic failure."
+}

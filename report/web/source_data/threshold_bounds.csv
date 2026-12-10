@@ -1,0 +1,13 @@
+portal,direction,status,runs_per_profile,layer1_profiles_tested,layer2_profiles_tested,failure_profile,failure_throughput_mbps,success_profile,success_throughput_mbps,interval_ratio
+myscheme,download,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R1,0.35401796774316413,R3,0.42353204178059556,1.196357474397636
+myscheme,upload,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R1,0.042500741969993885,R3,0.04919472725602652,1.1575027864397915
+agmarknet,download,below_tested_range,5,"P50,P25,P20,P10,P5,P1",,,,P1,0.172815,
+agmarknet,upload,below_tested_range,5,"P50,P25,P20,P10,P5,P1",,,,P1,0.023676,
+jjm_citizen_corner,download,refined,5,"P50,P25,P20,P10","R1,R2,R3",R2,2.486288923457387,R3,2.8581520072861895,1.149565515222461
+jjm_citizen_corner,upload,refined,5,"P50,P25,P20,P10","R1,R2,R3",R3,0.16399329337285956,R2,0.18785511856038448,1.145504884356899
+pmfby,download,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R1,0.35401796774316413,R3,0.42353204178059556,1.196357474397636
+pmfby,upload,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R3,0.027405035971748502,R2,0.03172140549978161,1.1575027864397915
+janaushadhi,download,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R1,0.35401796774316413,R3,0.42353204178059556,1.196357474397636
+janaushadhi,upload,refined,5,"P50,P25,P20,P10,P5,P1","R1,R2,R3",R3,0.027405035971748502,R2,0.03172140549978161,1.1575027864397915
+diksha,download,refined,3,"P50,P25,P20,P10","R1,R2,R3",R3,4.991375370971886,P20,5.737913,1.1495655152224613
+diksha,upload,reference_failed,3,P50,,,,,,

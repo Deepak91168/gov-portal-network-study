@@ -1,0 +1,10 @@
+app,direction,profile,layer,download_mbps,upload_mbps,download_loss_pct,requested_runs,completed_runs,successful_runs,failed_runs,success_rate,mean_duration_ms,median_duration_ms,min_duration_ms,max_duration_ms,mahimahi_downlink_events,mahimahi_uplink_events
+damini,download,P50,coarse,31.995752,7.113619,0.760459,1,1,0,1,0.0,,,,,19301,6206
+damini,upload,P50,coarse,31.995752,7.113619,0.760459,1,1,1,0,1.0,5213.05,5213.05,5213.05,5213.05,15648,3796
+damini,upload,P25,coarse,31.995752,0.614737,0.760459,1,1,1,0,1.0,4853.2,4853.2,4853.2,4853.2,14704,722
+damini,upload,P20,coarse,31.995752,0.2465,0.760459,1,1,1,0,1.0,4873.01,4873.01,4873.01,4873.01,14668,457
+damini,upload,P10,coarse,31.995752,0.083146,0.760459,1,1,1,0,1.0,4664.1,4664.1,4664.1,4664.1,13956,237
+damini,upload,P5,coarse,31.995752,0.076293,0.760459,1,1,1,0,1.0,4562.74,4562.74,4562.74,4562.74,13782,320
+damini,upload,P1,coarse,31.995752,0.023676,0.760459,1,1,1,0,1.0,5418.67,5418.67,5418.67,5418.67,15894,159
+mausam,download,P50,coarse,31.995752,7.113619,0.760459,1,1,0,1,0.0,,,,,344992,78529
+mausam,upload,P50,coarse,31.995752,7.113619,0.760459,1,1,0,1,0.0,,,,,341577,77005

@@ -1,0 +1,162 @@
+[
+  {
+    "platform_type": "web",
+    "platform": "myscheme",
+    "direction": "download",
+    "status": "refined",
+    "failure_profile": "R1",
+    "failure_throughput_mbps": 0.35401796774316413,
+    "success_profile": "R3",
+    "success_throughput_mbps": 0.42353204178059556
+  },
+  {
+    "platform_type": "web",
+    "platform": "myscheme",
+    "direction": "upload",
+    "status": "refined",
+    "failure_profile": "R1",
+    "failure_throughput_mbps": 0.042500741969993885,
+    "success_profile": "R3",
+    "success_throughput_mbps": 0.04919472725602652
+  },
+  {
+    "platform_type": "web",
+    "platform": "agmarknet",
+    "direction": "download",
+    "status": "below_tested_range",
+    "failure_profile": null,
+    "failure_throughput_mbps": null,
+    "success_profile": "P1",
+    "success_throughput_mbps": 0.172815
+  },
+  {
+    "platform_type": "web",
+    "platform": "agmarknet",
+    "direction": "upload",
+    "status": "below_tested_range",
+    "failure_profile": null,
+    "failure_throughput_mbps": null,
+    "success_profile": "P1",
+    "success_throughput_mbps": 0.023676
+  },
+  {
+    "platform_type": "web",
+    "platform": "jjm_citizen_corner",
+    "direction": "download",
+    "status": "refined",
+    "failure_profile": "R2",
+    "failure_throughput_mbps": 2.486288923457387,
+    "success_profile": "R3",
+    "success_throughput_mbps": 2.8581520072861895
+  },
+  {
+    "platform_type": "web",
+    "platform": "jjm_citizen_corner",
+    "direction": "upload",
+    "status": "refined",
+    "failure_profile": "R3",
+    "failure_throughput_mbps": 0.16399329337285956,
+    "success_profile": "R2",
+    "success_throughput_mbps": 0.18785511856038448
+  },
+  {
+    "platform_type": "web",
+    "platform": "pmfby",
+    "direction": "download",
+    "status": "refined",
+    "failure_profile": "R1",
+    "failure_throughput_mbps": 0.35401796774316413,
+    "success_profile": "R3",
+    "success_throughput_mbps": 0.42353204178059556
+  },
+  {
+    "platform_type": "web",
+    "platform": "pmfby",
+    "direction": "upload",
+    "status": "refined",
+    "failure_profile": "R3",
+    "failure_throughput_mbps": 0.027405035971748502,
+    "success_profile": "R2",
+    "success_throughput_mbps": 0.03172140549978161
+  },
+  {
+    "platform_type": "web",
+    "platform": "janaushadhi",
+    "direction": "download",
+    "status": "refined",
+    "failure_profile": "R1",
+    "failure_throughput_mbps": 0.35401796774316413,
+    "success_profile": "R3",
+    "success_throughput_mbps": 0.42353204178059556
+  },
+  {
+    "platform_type": "web",
+    "platform": "janaushadhi",
+    "direction": "upload",
+    "status": "refined",
+    "failure_profile": "R3",
+    "failure_throughput_mbps": 0.027405035971748502,
+    "success_profile": "R2",
+    "success_throughput_mbps": 0.03172140549978161
+  },
+  {
+    "platform_type": "web",
+    "platform": "diksha",
+    "direction": "download",
+    "status": "refined",
+    "failure_profile": "R3",
+    "failure_throughput_mbps": 4.991375370971886,
+    "success_profile": "P20",
+    "success_throughput_mbps": 5.737913
+  },
+  {
+    "platform_type": "web",
+    "platform": "diksha",
+    "direction": "upload",
+    "status": "reference_failed",
+    "failure_profile": null,
+    "failure_throughput_mbps": null,
+    "success_profile": null,
+    "success_throughput_mbps": null
+  },
+  {
+    "platform_type": "mobile",
+    "platform": "damini",
+    "direction": "download",
+    "status": "reference_failed",
+    "failure_profile": "P50",
+    "failure_throughput_mbps": 31.995752,
+    "success_profile": null,
+    "success_throughput_mbps": null
+  },
+  {
+    "platform_type": "mobile",
+    "platform": "damini",
+    "direction": "upload",
+    "status": "below_tested_range",
+    "failure_profile": null,
+    "failure_throughput_mbps": null,
+    "success_profile": "P1",
+    "success_throughput_mbps": 0.023676
+  },
+  {
+    "platform_type": "mobile",
+    "platform": "mausam",
+    "direction": "download",
+    "status": "reference_failed",
+    "failure_profile": "P50",
+    "failure_throughput_mbps": 31.995752,
+    "success_profile": null,
+    "success_throughput_mbps": null
+  },
+  {
+    "platform_type": "mobile",
+    "platform": "mausam",
+    "direction": "upload",
+    "status": "reference_failed",
+    "failure_profile": "P50",
+    "failure_throughput_mbps": 7.113619,
+    "success_profile": null,
+    "success_throughput_mbps": null
+  }
+]

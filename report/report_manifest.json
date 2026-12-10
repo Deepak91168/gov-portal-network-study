@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-25T10:55:47+05:30",
+  "scope": "Latest completed web and mobile throughput-threshold studies only",
+  "web_study": {
+    "study_id": "adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+    "path": "/home/deepaksingh/Documents/gov-portal-network-study/results_threshold_profiles/adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+    "platforms": [
+      "myscheme",
+      "agmarknet",
+      "jjm_citizen_corner",
+      "pmfby",
+      "janaushadhi",
+      "diksha"
+    ],
+    "runs_per_profile": 5
+  },
+  "mobile_study": {
+    "study_id": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+    "path": "/home/deepaksingh/Documents/gov-portal-network-study/results_mobile_threshold_profiles/mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+    "platforms": [
+      "damini",
+      "mausam"
+    ],
+    "runs_per_profile": 1
+  },
+  "combined_profile_rows": 104,
+  "combined_threshold_rows": 16,
+  "combined_figures": [
+    "combined/figures/01_cross_platform_success_heatmap.png",
+    "combined/figures/02_p50_workflow_completion_time.png",
+    "combined/figures/03_cross_platform_threshold_bounds.png"
+  ],
+  "mobile_figure_manifest": "mobile/mobile_report_manifest.json",
+  "mobile_figures": [
+    "overview/01_coarse_profile_success_heatmap.png",
+    "overview/02_p50_total_flow_runtime.png",
+    "overview/03_observed_threshold_brackets.png",
+    "apps/damini/download/01_workflow_time_by_profile.png",
+    "apps/damini/download/02_step_timing_by_profile.png",
+    "apps/damini/upload/01_workflow_time_by_profile.png",
+    "apps/damini/upload/02_step_timing_by_profile.png",
+    "apps/damini/upload/03_slowdown_vs_p50.png",
+    "apps/mausam/download/01_workflow_time_by_profile.png",
+    "apps/mausam/download/02_step_timing_by_profile.png",
+    "apps/mausam/upload/01_workflow_time_by_profile.png",
+    "apps/mausam/upload/02_step_timing_by_profile.png"
+  ],
+  "interpretation_caveat": "Web rates use N=5. Mobile rates use N=1 and are exploratory screening results; unattempted profiles after adaptive stopping are marked not tested, not failed.",
+  "excluded": [
+    "Interrupted studies",
+    "smoke tests",
+    "older percentile studies",
+    "K-means studies",
+    "raw packet logs",
+    "Mahimahi trace files"
+  ]
+}

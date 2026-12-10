@@ -1,0 +1,20 @@
+{
+  "study_id": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+  "sample_size_note": "One valid workflow per tested profile (N=1 exploratory screening).",
+  "directory_policy": "Each app and shaping direction has an independent figure directory.",
+  "figures": [
+    "overview/01_coarse_profile_success_heatmap.png",
+    "overview/02_p50_total_flow_runtime.png",
+    "overview/03_observed_threshold_brackets.png",
+    "apps/damini/download/01_workflow_time_by_profile.png",
+    "apps/damini/download/02_step_timing_by_profile.png",
+    "apps/damini/upload/01_workflow_time_by_profile.png",
+    "apps/damini/upload/02_step_timing_by_profile.png",
+    "apps/damini/upload/03_slowdown_vs_p50.png",
+    "apps/mausam/download/01_workflow_time_by_profile.png",
+    "apps/mausam/download/02_step_timing_by_profile.png",
+    "apps/mausam/upload/01_workflow_time_by_profile.png",
+    "apps/mausam/upload/02_step_timing_by_profile.png"
+  ],
+  "slowdown_policy": "A slowdown plot is generated only when a successful P50 reference and at least one additional successful profile exist."
+}

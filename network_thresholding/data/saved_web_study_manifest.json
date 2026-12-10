@@ -1,0 +1,81 @@
+{
+  "study_id": "adaptive-threshold__all-portals__both__n005__2026-11-06_10-46-56",
+  "study_design": "adaptive_two_layer_throughput_threshold",
+  "status": "completed",
+  "started_at": "2026-11-06T10:46:56+05:30",
+  "updated_at": "2026-11-06T20:37:23+05:30",
+  "ended_at": "2026-11-06T20:37:23+05:30",
+  "runs_per_profile": 5,
+  "portal_run_policies": {
+    "diksha": {
+      "runs_per_profile": 3,
+      "stop_after_consecutive": 2,
+      "decision_rule": "stop after 2 consecutive passes or failures; otherwise decide by majority after 3"
+    }
+  },
+  "refinement_steps": 3,
+  "homepage_timeout_seconds": 120,
+  "directions": [
+    "download",
+    "upload"
+  ],
+  "portals": [
+    "myscheme",
+    "agmarknet",
+    "jjm_citizen_corner",
+    "pmfby",
+    "janaushadhi",
+    "diksha"
+  ],
+  "headed": false,
+  "network_constraints": {
+    "throughput": "profiled",
+    "rtt": "native_live_network",
+    "download_packet_loss": "P50 independent packet-drop probability",
+    "upload_packet_loss": "not emulated"
+  },
+  "execution": "sequential",
+  "planning_bounds": {
+    "maximum_profiles": 108,
+    "maximum_workflows": 504,
+    "note": "Maximum uses per-portal run policies; actual counts are lower with early stopping"
+  },
+  "decision_rule": {
+    "scope": "Default for portals without a portal_run_policies override",
+    "pass": "at least 3/5 workflows complete",
+    "fail": "at most 2/5 workflows complete",
+    "duration_is_not_a_failure_criterion": true
+  },
+  "layer1": {
+    "method": "best-to-worst percentile scan stopping after first majority failure",
+    "profile_order_best_to_worst": [
+      "P50",
+      "P25",
+      "P20",
+      "P10",
+      "P5",
+      "P1"
+    ],
+    "profile_order_low_to_high": [
+      "P1",
+      "P5",
+      "P10",
+      "P20",
+      "P25",
+      "P50"
+    ],
+    "maximum_profiles_per_direction": 6
+  },
+  "layer2": {
+    "method": "adaptive geometric midpoint search within the Layer 1 bounds",
+    "maximum_profiles_per_direction": 3
+  },
+  "inputs": {
+    "conditions": "inputs/threshold_network_profiles.csv",
+    "families": "inputs/threshold_scenarios.csv"
+  },
+  "supplemental_runs": {
+    "policy": "one workflow for each previously unmeasured DIKSHA coarse profile",
+    "completed_at": "2026-11-06T20:37:23+05:30"
+  }
+}

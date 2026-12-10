@@ -1,0 +1,551 @@
+{
+  "study_id": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+  "method": "mobile_adaptive_threshold",
+  "sample_size_note": "One valid workflow per tested profile; results are exploratory threshold screening.",
+  "slowdown_definition": "Workflow elapsed time divided by the same app/direction P50 elapsed time.",
+  "workflow_results": [
+    {
+      "app": "damini",
+      "direction": "download",
+      "profile": "P50",
+      "layer": "coarse",
+      "throughput_mbps": 31.995752,
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "completed": false,
+      "elapsed_ms": 5859.64,
+      "completion_duration_ms": null,
+      "slowdown_vs_p50": null,
+      "failure_step": "wait_for_lightning_status",
+      "error": "RuntimeError: damini closed while waiting for UI readiness; foreground package is 'com.google.android.apps.nexuslauncher'",
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 19301,
+      "mahimahi_uplink_events": 6206
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P50",
+      "layer": "coarse",
+      "throughput_mbps": 7.113619,
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 5213.05,
+      "completion_duration_ms": 5213.05,
+      "slowdown_vs_p50": 1.0,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 15648,
+      "mahimahi_uplink_events": 3796
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P25",
+      "layer": "coarse",
+      "throughput_mbps": 0.614737,
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.614737,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 4853.2,
+      "completion_duration_ms": 4853.2,
+      "slowdown_vs_p50": 0.931,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 14704,
+      "mahimahi_uplink_events": 722
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P20",
+      "layer": "coarse",
+      "throughput_mbps": 0.2465,
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.2465,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 4873.01,
+      "completion_duration_ms": 4873.01,
+      "slowdown_vs_p50": 0.935,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 14668,
+      "mahimahi_uplink_events": 457
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P10",
+      "layer": "coarse",
+      "throughput_mbps": 0.083146,
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.083146,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 4664.1,
+      "completion_duration_ms": 4664.1,
+      "slowdown_vs_p50": 0.895,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 13956,
+      "mahimahi_uplink_events": 237
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P5",
+      "layer": "coarse",
+      "throughput_mbps": 0.076293,
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.076293,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 4562.74,
+      "completion_duration_ms": 4562.74,
+      "slowdown_vs_p50": 0.875,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 13782,
+      "mahimahi_uplink_events": 320
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P1",
+      "layer": "coarse",
+      "throughput_mbps": 0.023676,
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.023676,
+      "download_loss_pct": 0.760459,
+      "completed": true,
+      "elapsed_ms": 5418.67,
+      "completion_duration_ms": 5418.67,
+      "slowdown_vs_p50": 1.039,
+      "failure_step": null,
+      "error": null,
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 15894,
+      "mahimahi_uplink_events": 159
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "layer": "coarse",
+      "throughput_mbps": 31.995752,
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "completed": false,
+      "elapsed_ms": 128072.61,
+      "completion_duration_ms": null,
+      "slowdown_vs_p50": null,
+      "failure_step": "wait_for_lightning_view",
+      "error": "TimeoutError: Mausam Lightning view did not load",
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 344992,
+      "mahimahi_uplink_events": 78529
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "layer": "coarse",
+      "throughput_mbps": 7.113619,
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "completed": false,
+      "elapsed_ms": 127384.48,
+      "completion_duration_ms": null,
+      "slowdown_vs_p50": null,
+      "failure_step": "open_lightning",
+      "error": "XPathElementNotFoundError: #(XPath('//*[@content-desc=\"Lightning\" and @clickable=\"true\"]'))",
+      "invalid_attempts": 0,
+      "mahimahi_downlink_events": 341577,
+      "mahimahi_uplink_events": 77005
+    }
+  ],
+  "step_results": [
+    {
+      "app": "damini",
+      "direction": "download",
+      "profile": "P50",
+      "step": "open_application",
+      "duration_ms": 741.73,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_homepage",
+      "duration_ms": 4382.56,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 551.4,
+      "success": false,
+      "error": "RuntimeError: damini closed while waiting for UI readiness; foreground package is 'com.google.android.apps.nexuslauncher'"
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "open_application",
+      "duration_ms": 328.02,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "wait_for_homepage",
+      "duration_ms": 4508.64,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 217.41,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P25",
+      "step": "open_application",
+      "duration_ms": 238.52,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P25",
+      "step": "wait_for_homepage",
+      "duration_ms": 3383.6,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P25",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 1064.0,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P20",
+      "step": "open_application",
+      "duration_ms": 277.09,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P20",
+      "step": "wait_for_homepage",
+      "duration_ms": 3440.16,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P20",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 999.52,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P10",
+      "step": "open_application",
+      "duration_ms": 168.96,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P10",
+      "step": "wait_for_homepage",
+      "duration_ms": 3396.71,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P10",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 767.02,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P5",
+      "step": "open_application",
+      "duration_ms": 169.23,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P5",
+      "step": "wait_for_homepage",
+      "duration_ms": 4083.38,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P5",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 156.15,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P1",
+      "step": "open_application",
+      "duration_ms": 185.52,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P1",
+      "step": "wait_for_homepage",
+      "duration_ms": 3385.08,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P1",
+      "step": "wait_for_lightning_status",
+      "duration_ms": 1395.43,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "open_application",
+      "duration_ms": 208.13,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_homepage",
+      "duration_ms": 6486.07,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_location",
+      "duration_ms": 63.16,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_temperature",
+      "duration_ms": 62.43,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "open_menu",
+      "duration_ms": 332.76,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "open_lightning",
+      "duration_ms": 726.77,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "step": "wait_for_lightning_view",
+      "duration_ms": 120051.47,
+      "success": false,
+      "error": "TimeoutError: Mausam Lightning view did not load"
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "open_application",
+      "duration_ms": 299.86,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "wait_for_homepage",
+      "duration_ms": 6155.46,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "wait_for_location",
+      "duration_ms": 73.3,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "wait_for_temperature",
+      "duration_ms": 63.0,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "open_menu",
+      "duration_ms": 350.17,
+      "success": true,
+      "error": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "step": "open_lightning",
+      "duration_ms": 120291.82,
+      "success": false,
+      "error": "XPathElementNotFoundError: #(XPath('//*[@content-desc=\"Lightning\" and @clickable=\"true\"]'))"
+    }
+  ],
+  "threshold_bounds": [
+    {
+      "app": "damini",
+      "direction": "download",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 31.995752,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "status": "below_tested_range",
+      "coarse_profiles_tested": [
+        "P50",
+        "P25",
+        "P20",
+        "P10",
+        "P5",
+        "P1"
+      ],
+      "refinements": [],
+      "failure_profile": null,
+      "failure_throughput_mbps": null,
+      "success_profile": "P1",
+      "success_throughput_mbps": 0.023676
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 31.995752,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "status": "reference_failed",
+      "coarse_profiles_tested": [
+        "P50"
+      ],
+      "refinements": [],
+      "failure_profile": "P50",
+      "failure_throughput_mbps": 7.113619,
+      "success_profile": null,
+      "success_throughput_mbps": null
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "checks_passed": 48,
+    "checks_total": 48
+  }
+}

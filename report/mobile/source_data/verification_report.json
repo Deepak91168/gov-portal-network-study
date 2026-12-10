@@ -1,0 +1,430 @@
+{
+  "study_id": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07",
+  "passed": true,
+  "checks_passed": 48,
+  "checks_total": 48,
+  "checks": [
+    {
+      "name": "study_completed",
+      "passed": true,
+      "detail": "completed"
+    },
+    {
+      "name": "summary_study_id",
+      "passed": true,
+      "detail": "mobile-adaptive-threshold__damini-mausam__n001__2026-11-25_01-19-07"
+    },
+    {
+      "name": "summary_row_count",
+      "passed": true,
+      "detail": "9/9"
+    },
+    {
+      "name": "runs:damini/download/P50",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/download/P50",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P50",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P50",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P25",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P25",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P20",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P20",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P10",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P10",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P5",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P5",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:damini/upload/P1",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:damini/upload/P1",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:mausam/download/P50",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:mausam/download/P50",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "runs:mausam/upload/P50",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "shaped_traffic:mausam/upload/P50",
+      "passed": true,
+      "detail": "1/1 runs have bidirectional Mahimahi events"
+    },
+    {
+      "name": "trace_hashes:damini/download/P50",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/download/P50",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/download/P50",
+      "passed": true,
+      "detail": "namespace=net:[4026533551], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P50",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P50",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P50",
+      "passed": true,
+      "detail": "namespace=net:[4026533610], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P25",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P25",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P25",
+      "passed": true,
+      "detail": "namespace=net:[4026533549], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P20",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P20",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P20",
+      "passed": true,
+      "detail": "namespace=net:[4026533727], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P10",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P10",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P10",
+      "passed": true,
+      "detail": "namespace=net:[4026533785], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P5",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P5",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P5",
+      "passed": true,
+      "detail": "namespace=net:[4026533844], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:damini/upload/P1",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:damini/upload/P1",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:damini/upload/P1",
+      "passed": true,
+      "detail": "namespace=net:[4026533902], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:mausam/download/P50",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:mausam/download/P50",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:mausam/download/P50",
+      "passed": true,
+      "detail": "namespace=net:[4026533960], base=10.0.0.1"
+    },
+    {
+      "name": "trace_hashes:mausam/upload/P50",
+      "passed": true,
+      "detail": "2/2 traces verified"
+    },
+    {
+      "name": "packet_logs:mausam/upload/P50",
+      "passed": true,
+      "detail": "uplink and downlink logs are nonempty"
+    },
+    {
+      "name": "proxy_namespace:mausam/upload/P50",
+      "passed": true,
+      "detail": "namespace=net:[4026533550], base=10.0.0.1"
+    }
+  ],
+  "results": [
+    {
+      "app": "damini",
+      "direction": "download",
+      "profile": "P50",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 0,
+      "failed_runs": 1,
+      "success_rate": 0.0,
+      "mean_duration_ms": null,
+      "median_duration_ms": null,
+      "min_duration_ms": null,
+      "max_duration_ms": null,
+      "mahimahi_downlink_events": 19301,
+      "mahimahi_uplink_events": 6206
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P50",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 5213.05,
+      "median_duration_ms": 5213.05,
+      "min_duration_ms": 5213.05,
+      "max_duration_ms": 5213.05,
+      "mahimahi_downlink_events": 15648,
+      "mahimahi_uplink_events": 3796
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P25",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.614737,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 4853.2,
+      "median_duration_ms": 4853.2,
+      "min_duration_ms": 4853.2,
+      "max_duration_ms": 4853.2,
+      "mahimahi_downlink_events": 14704,
+      "mahimahi_uplink_events": 722
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P20",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.2465,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 4873.01,
+      "median_duration_ms": 4873.01,
+      "min_duration_ms": 4873.01,
+      "max_duration_ms": 4873.01,
+      "mahimahi_downlink_events": 14668,
+      "mahimahi_uplink_events": 457
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P10",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.083146,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 4664.1,
+      "median_duration_ms": 4664.1,
+      "min_duration_ms": 4664.1,
+      "max_duration_ms": 4664.1,
+      "mahimahi_downlink_events": 13956,
+      "mahimahi_uplink_events": 237
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P5",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.076293,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 4562.74,
+      "median_duration_ms": 4562.74,
+      "min_duration_ms": 4562.74,
+      "max_duration_ms": 4562.74,
+      "mahimahi_downlink_events": 13782,
+      "mahimahi_uplink_events": 320
+    },
+    {
+      "app": "damini",
+      "direction": "upload",
+      "profile": "P1",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 0.023676,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 1,
+      "failed_runs": 0,
+      "success_rate": 1.0,
+      "mean_duration_ms": 5418.67,
+      "median_duration_ms": 5418.67,
+      "min_duration_ms": 5418.67,
+      "max_duration_ms": 5418.67,
+      "mahimahi_downlink_events": 15894,
+      "mahimahi_uplink_events": 159
+    },
+    {
+      "app": "mausam",
+      "direction": "download",
+      "profile": "P50",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 0,
+      "failed_runs": 1,
+      "success_rate": 0.0,
+      "mean_duration_ms": null,
+      "median_duration_ms": null,
+      "min_duration_ms": null,
+      "max_duration_ms": null,
+      "mahimahi_downlink_events": 344992,
+      "mahimahi_uplink_events": 78529
+    },
+    {
+      "app": "mausam",
+      "direction": "upload",
+      "profile": "P50",
+      "layer": "coarse",
+      "download_mbps": 31.995752,
+      "upload_mbps": 7.113619,
+      "download_loss_pct": 0.760459,
+      "requested_runs": 1,
+      "completed_runs": 1,
+      "successful_runs": 0,
+      "failed_runs": 1,
+      "success_rate": 0.0,
+      "mean_duration_ms": null,
+      "median_duration_ms": null,
+      "min_duration_ms": null,
+      "max_duration_ms": null,
+      "mahimahi_downlink_events": 341577,
+      "mahimahi_uplink_events": 77005
+    }
+  ]
+}

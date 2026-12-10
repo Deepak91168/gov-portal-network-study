@@ -559,94 +559,217 @@ def plot_p50_runtime_comparison(study: Path, results: list[dict], output: Path) 
 
 def plot_threshold_brackets(ranges: list[dict], results: list[dict], output: Path) -> Path:
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch, Rectangle
-    from matplotlib.ticker import FuncFormatter, MaxNLocator
+    from matplotlib.ticker import FuncFormatter, LogLocator
 
-    fig, axes = plt.subplots(1, 2, figsize=(14.0, 8.0), sharey=True)
-    portal_order = list(PORTALS)
-    y_by_portal = {portal: (len(portal_order) - index - 1) * 1.2 for index, portal in enumerate(portal_order)}
-    refinement_offsets = {"R1": 0.30, "R2": 0.10, "R3": -0.10}
-    for ax, direction in zip(axes, ("download", "upload")):
-        for row in ranges:
-            if row["direction"] != direction or row["portal"] == "diksha":
+    portal_order = [portal for portal in PORTALS if portal != "diksha"]
+    y_by_portal = {
+        portal: len(portal_order) - index - 1
+        for index, portal in enumerate(portal_order)
+    }
+    fig = plt.figure(figsize=(17.5, 12.5))
+    grid = fig.add_gridspec(
+        2, 2, height_ratios=(2.0, 1.3), hspace=0.34, wspace=0.20,
+        left=0.075, right=0.985, top=0.875, bottom=0.07,
+    )
+    axes = [fig.add_subplot(grid[0, index]) for index in range(2)]
+    table_axes = [fig.add_subplot(grid[1, index]) for index in range(2)]
+    range_by_key = {
+        (row["portal"], row["direction"]): row for row in ranges
+    }
+    refinement_by_key = {
+        (row["portal"], row["direction"], row["profile"]): row
+        for row in results
+        if row["layer"] == 2
+    }
+
+    for ax, table_ax, direction in zip(
+        axes, table_axes, ("download", "upload")
+    ):
+        direction_ranges = [
+            range_by_key[(portal, direction)]
+            for portal in portal_order
+            if (portal, direction) in range_by_key
+        ]
+        positive_rates = [
+            float(value)
+            for row in direction_ranges
+            for value in (
+                row.get("failure_throughput_mbps"),
+                row.get("success_throughput_mbps"),
+            )
+            if value is not None and float(value) > 0
+        ]
+        if not positive_rates:
+            raise ValueError(f"No positive threshold endpoints for {direction}")
+
+        for portal in portal_order:
+            row = range_by_key.get((portal, direction))
+            if row is None:
                 continue
-            y = y_by_portal[row["portal"]]
+            y = y_by_portal[portal]
             fail = row.get("failure_throughput_mbps")
             passed = row.get("success_throughput_mbps")
-            color = PORTAL_COLORS[row["portal"]]
-            if fail is not None:
-                ax.add_patch(Rectangle(
-                    (0, y - 0.16), float(fail), 0.32,
-                    facecolor="#D62728", edgecolor="none", alpha=0.12, zorder=1,
-                ))
             if fail is not None and passed is not None:
-                left, right = sorted((float(fail), float(passed)))
-                ax.plot([left, right], [y, y], color=color, linewidth=4,
-                        solid_capstyle="round", zorder=2)
-                ax.scatter([left], [y], marker="x", s=55, color="#B22222", zorder=3)
-                ax.scatter([right], [y], marker="o", s=45, color=color,
-                           edgecolor="black", linewidth=0.4, zorder=3)
-            elif passed is not None:
-                ax.scatter([float(passed)], [y], marker="<", s=70, color=color,
-                           edgecolor="black", linewidth=0.4, zorder=3)
-        for portal in PORTALS:
-            if portal == "diksha":
-                continue
-            refinements = sorted(
-                (row for row in results if row["portal"] == portal
-                 and row["direction"] == direction and row["layer"] == 2),
-                key=lambda row: row["profile"],
-            )
-            for row in refinements:
-                profile = row["profile"]
-                y = y_by_portal[portal] + refinement_offsets[profile]
-                passed = row["majority_outcome"] == "pass"
-                color = "#16803C" if passed else "#C62828"
-                marker = "^" if passed else "X"
-                x = float(row["throughput_mbps"])
+                fail, passed = float(fail), float(passed)
+                ax.plot(
+                    [fail, passed], [y, y], color="#0072B2", linewidth=6,
+                    solid_capstyle="round", zorder=2,
+                )
                 ax.scatter(
-                    [x], [y], marker=marker, s=48, color=color,
-                    edgecolor="black", linewidth=0.35, zorder=5,
+                    [fail], [y], marker="X", s=92, color="#D55E00",
+                    edgecolor="white", linewidth=0.8, zorder=3,
                 )
-                count = f"{row['successful_runs']}/{row['completed_runs']}"
-                ax.annotate(
-                    f"{profile} {'PASS' if passed else 'FAIL'} {count}",
-                    (x, y), xytext=(4, 0), textcoords="offset points",
-                    va="center", fontsize=8.5,
-                    color="#12632F" if passed else "#A51D1D",
+                ax.scatter(
+                    [passed], [y], marker="o", s=78, color="#009E73",
+                    edgecolor="white", linewidth=0.8, zorder=3,
                 )
+            elif passed is not None:
+                ax.scatter(
+                    [float(passed)], [y], marker="<", s=105,
+                    color="#0072B2", edgecolor="white", linewidth=0.8,
+                    zorder=3,
+                )
+
         ax.text(
-            0.98, y_by_portal["diksha"], "UI-confounded; no network boundary",
-            transform=ax.get_yaxis_transform(), ha="right", va="center",
-            fontsize=9, color=PORTAL_COLORS["diksha"],
+            0.5, y_by_portal["janaushadhi"] - 0.86,
+            "DIKSHA: no valid network boundary (UI/auth-confounded)",
+            ha="center", va="center", fontsize=9, color="#A45A00",
+            bbox={"boxstyle": "round,pad=0.35", "facecolor": "#FFF4DF",
+                  "edgecolor": "#E6B566"},
         )
-        ax.xaxis.set_major_locator(MaxNLocator(nbins=6, min_n_ticks=4))
+        ax.set_xscale("log")
+        ax.set_xlim(min(positive_rates) * 0.72, max(positive_rates) * 1.45)
+        ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
         ax.xaxis.set_major_formatter(
-            FuncFormatter(lambda value, _: f"{value:.2f}" if abs(value) < 1 else f"{value:.1f}")
+            FuncFormatter(lambda value, _: f"{value:g}")
         )
-        ax.set_ylim(-0.6, (len(portal_order) - 1) * 1.2 + 0.65)
-        ax.set_yticks([y_by_portal[p] for p in portal_order],
-                      [PORTAL_NAMES[p] for p in portal_order])
-        ax.grid(axis="x", color="0.88")
+        ax.set_ylim(-1.15, len(portal_order) - 0.35)
+        ax.set_yticks(
+            [y_by_portal[portal] for portal in portal_order],
+            [PORTAL_NAMES[portal] for portal in portal_order],
+        )
+        ax.grid(axis="x", which="major", color="#D7DEE5", linewidth=0.8)
+        ax.grid(axis="x", which="minor", color="#EEF1F4", linewidth=0.5)
+        ax.grid(axis="y", color="#F1F3F5", linewidth=0.7)
         ax.set_axisbelow(True)
-        ax.set_xlabel(f"{direction.title()} throughput (Mbps, linear scale)")
-        ax.set_title(direction.title())
-    axes[0].set_ylabel("Portal")
+        ax.set_xlabel(f"{direction.title()} throughput (Mbps; log scale)")
+        ax.set_title(
+            f"{direction.title()} varied; "
+            f"{'upload' if direction == 'download' else 'download'} held at P50",
+            loc="left", fontsize=11, pad=9,
+        )
+        ax.spines[["top", "right"]].set_visible(False)
+
+        table_rows = []
+        row_colors = []
+        for portal in portal_order:
+            bounds = range_by_key.get((portal, direction), {})
+            fail = bounds.get("failure_throughput_mbps")
+            passed = bounds.get("success_throughput_mbps")
+            if fail is None:
+                fail_text = "—"
+            else:
+                fail_text = (
+                    f"{float(fail):.6f}\nFAIL "
+                    f"{bounds.get('failure_successful_runs', '—')}/"
+                    f"{bounds.get('failure_completed_runs', '—')}"
+                )
+            if passed is None:
+                pass_text = "—"
+            else:
+                pass_text = (
+                    f"{float(passed):.6f}\nPASS "
+                    f"{bounds.get('pass_successful_runs', '—')}/"
+                    f"{bounds.get('pass_completed_runs', '—')}"
+                )
+            refinement_cells = []
+            cell_outcomes = []
+            for profile in ("R1", "R2", "R3"):
+                item = refinement_by_key.get((portal, direction, profile))
+                if item is None:
+                    refinement_cells.append("—")
+                    cell_outcomes.append(None)
+                else:
+                    outcome = item["majority_outcome"]
+                    refinement_cells.append(
+                        f"{float(item['throughput_mbps']):.6f}\n"
+                        f"{outcome.upper()} {item['successful_runs']}/"
+                        f"{item['completed_runs']}"
+                    )
+                    cell_outcomes.append(outcome)
+            table_rows.append([
+                PORTAL_NAMES[portal], fail_text, pass_text, *refinement_cells,
+            ])
+            row_colors.append((fail, passed, cell_outcomes))
+
+        table_ax.axis("off")
+        table = table_ax.table(
+            cellText=table_rows,
+            colLabels=[
+                "Portal", "Fail bound\n(Mbps)", "Pass bound\n(Mbps)",
+                "R1 (Mbps)", "R2 (Mbps)", "R3 (Mbps)",
+            ],
+            cellLoc="center", colLoc="center", loc="center",
+            colWidths=(0.19, 0.16, 0.16, 0.16, 0.16, 0.17),
+        )
+        table.auto_set_font_size(False)
+        table.set_fontsize(8.3)
+        table.scale(1.0, 1.68)
+        for (row_index, col_index), cell in table.get_celld().items():
+            cell.set_edgecolor("#D5DCE3")
+            cell.set_linewidth(0.6)
+            if row_index == 0:
+                cell.set_facecolor("#17324D")
+                cell.get_text().set_color("white")
+                cell.get_text().set_weight("bold")
+            elif col_index == 0:
+                cell.set_facecolor("#F1F5F8")
+                cell.get_text().set_weight("bold")
+            elif col_index == 1:
+                cell.set_facecolor("#FCE9E4")
+            elif col_index == 2:
+                cell.set_facecolor("#E4F3EC")
+            else:
+                outcome = row_colors[row_index - 1][2][col_index - 3]
+                if outcome == "pass":
+                    cell.set_facecolor("#EAF5EF")
+                    cell.get_text().set_color("#176B45")
+                elif outcome == "fail":
+                    cell.set_facecolor("#FBECE8")
+                    cell.get_text().set_color("#A83B24")
+                else:
+                    cell.set_facecolor("#F7F8F9")
+
     handles = [
-        Patch(facecolor="#D62728", alpha=0.12, label="Observed failing-side band (to fail bound)"),
-        plt.Line2D([0], [0], color="0.35", marker="X", linestyle="None",
-                   label="R1/R2/R3 failed"),
-        plt.Line2D([0], [0], color="#16803C", marker="^", linestyle="None",
-                   label="R1/R2/R3 passed"),
+        plt.Line2D([0], [0], color="#0072B2", linewidth=5,
+                   label="Observed fail-to-pass bracket"),
+        plt.Line2D([0], [0], color="#D55E00", marker="X", linestyle="None",
+                   markersize=8, label="Fail endpoint"),
+        plt.Line2D([0], [0], color="#009E73", marker="o", linestyle="None",
+                   markersize=8, label="Pass endpoint"),
+        plt.Line2D([0], [0], color="#0072B2", marker="<", linestyle="None",
+                   markersize=8, label="P1 passed; no fail endpoint observed"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
-               bbox_to_anchor=(0.5, 0.025))
-    fig.suptitle("Per-Portal Threshold Bounds and R1–R3 Refinement Outcomes")
-    fig.text(0.5, 0.015,
-             "R labels show outcome and successful/completed runs. Shading follows each adaptive fail bound, not a guarantee; "
-             "all tested outcomes are discrete and may be non-monotonic. DIKSHA UI failures are excluded.",
-             ha="center", fontsize=9)
-    fig.tight_layout(rect=(0, 0.10, 1, 0.94))
+    fig.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.925),
+        ncol=4, frameon=False, fontsize=9,
+    )
+    fig.suptitle(
+        "Observed web-portal throughput threshold brackets",
+        fontsize=17, fontweight="bold", y=0.985,
+    )
+    fig.text(
+        0.5, 0.945,
+        "N=5 per profile: pass ≥3/5; fail ≤2/5. Tables show tested endpoints "
+        "and each adaptive refinement candidate.",
+        ha="center", fontsize=10, color="#394B59",
+    )
+    fig.text(
+        0.5, 0.025,
+        "Rates are Mbps. A dash means not applicable/not run. Brackets summarize "
+        "tested outcomes; they are not a guarantee for every rate in between.",
+        ha="center", fontsize=9, color="#394B59",
+    )
     path = output / "03_observed_threshold_brackets.png"
     save_figure(fig, path)
     return path
@@ -1347,6 +1470,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--study", type=Path, default=DEFAULT_STUDY)
     parser.add_argument("--kmeans-results", type=Path, default=DEFAULT_KMEANS_RESULTS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--skip-kmeans",
+        action="store_true",
+        help="Generate only the current adaptive-threshold study outputs.",
+    )
     args = parser.parse_args(argv)
     study = args.study.resolve()
     output = args.output.resolve()
@@ -1388,9 +1516,17 @@ def main(argv: list[str] | None = None) -> None:
     runtime_rows = collect_runtime_summary(study, results)
     runtime_paths = write_runtime_summary(runtime_rows, output)
     step_paths = write_step_duties(output)
-    kmeans_figure_paths, kmeans_table_paths, kmeans_metadata = generate_kmeans_comparison(
-        args.kmeans_results.resolve(), output / "kmeans_profile_comparison"
-    )
+    if args.skip_kmeans:
+        kmeans_figure_paths = []
+        kmeans_table_paths = []
+        kmeans_metadata = {
+            "included": False,
+            "reason": "Excluded to keep this output limited to the selected recent study.",
+        }
+    else:
+        kmeans_figure_paths, kmeans_table_paths, kmeans_metadata = generate_kmeans_comparison(
+            args.kmeans_results.resolve(), output / "kmeans_profile_comparison"
+        )
     paths.extend(kmeans_figure_paths)
     metadata = {
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),

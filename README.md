@@ -1,9 +1,17 @@
 # Government Portal Network Study
 
+Part of the [IIT Delhi ICTD 2026 course archive](https://github.com/Deepak91168/IITD-ICTD-2026), which contains the final report, presentations, and M-Lab analysis notebooks. This repository maintains the experiment implementation separately.
+
 Browser-based performance experiments for government web portals under different
 network conditions. The implementation automates multiple portal workflows with
 Playwright, including [myScheme](https://www.myscheme.gov.in/) scheme discovery
 and JJM Citizen Corner village lookup, and records workflow timings.
+
+The repository also contains a separate Android runner for the Damini and
+Mausam applications. It uses uiautomator2 for UI readiness and routes the
+emulator's TCP traffic through an inherited host socket whose outbound side is
+inside Mahimahi. Merely putting the Python UI controller inside Mahimahi would
+not shape an emulator running in the host network namespace.
 
 ## Project status
 
@@ -158,12 +166,74 @@ scripts/
 tests/
     test_controlled.py              Automated tests without real Mahimahi
     verify_mahimahi.py              Real local network and Firefox cleanup checks
+mobile_apps/
+    registry.py                     Android app/package/workflow registry
+    common.py                       Step timing and failure recording
+    damini/workflow.py              Home and lightning-status readiness workflow
+    mausam/workflow.py              Home -> Lightning detail workflow
+scripts/run_mobile_controlled_experiment.py  Android Mahimahi experiment runner
+scripts/mobile_proxy_worker.py      Host-reachable proxy with shaped outbound sockets
+scripts/analyze_mobile_controlled_experiment.py  Completeness and shaping audit
 results/
     myscheme/baseline/              Historical and new unshaped IIT experiments
     myscheme/controlled/            Scenario-specific controlled batches
     verification/                  Explicitly saved local validation evidence
 test_firefox.py                     Minimal browser connectivity diagnostic
 ```
+
+## Android controlled experiments
+
+Start with the Pixel_6a AVD containing both installed packages. The runner
+temporarily starts one controlled emulator for the whole study, applies the
+independent download/upload threshold profiles sequentially, and restores an
+ordinary emulator afterward if one was running initially. The emulator is
+headless by default; pass `--headed` only when visual debugging is required.
+
+One-profile validation:
+
+```bash
+.venv/bin/python -m scripts.run_mobile_controlled_experiment \
+  --app damini --direction download
+```
+
+Time-limited adaptive study for both apps and directions:
+
+```bash
+.venv/bin/python -m scripts.run_mobile_controlled_experiment \
+  --all-apps
+```
+
+For each app and direction, the runner performs one workflow at each coarse
+profile in best-to-worst order (`P50`, `P25`, `P20`, `P10`, `P5`, `P1`) and
+stops at the first failure. When a passing profile is followed by a failure,
+it runs exactly three adaptive geometric midpoints (`R1`, `R2`, `R3`) inside
+that interval and writes the final pass/fail bounds. Thus the maximum is 36
+workflows for two apps and two directions, and early failure normally reduces
+that count. Android permission-controller interruptions are saved separately as
+invalid attempts and retried once; they do not count as network failures or
+trigger refinement.
+
+Audit and print a compact timing/success table:
+
+```bash
+.venv/bin/python -m scripts.analyze_mobile_controlled_experiment \
+  results_mobile_threshold_profiles/mobile-adaptive-threshold__damini-mausam__n001__<timestamp>
+```
+
+Each study contains `consolidated_summary.csv`, `consolidated_summary.json`, a
+root `experiment.log`, per-profile network configuration/traces/packet logs,
+and per-run `measurement.json`. Failures additionally save `failure.png`,
+`hierarchy.xml`, and `logcat.txt`. Application data and caches are deliberately
+preserved between runs; this study measures repeated real-use launches rather
+than clean-install performance. Mahimahi event counts cover all emulator TCP
+traffic during the workflow window, while workflow success and timing remain
+specific to the selected application.
+
+On successful completion the runner automatically creates `analysis/` with
+`study_summary.json`, `study_summary.csv`, `step_summary.csv`, normalized
+threshold bounds, and PNG figures for workflow time, slowdown versus P50,
+adaptive pass/fail outcomes, and step timings. The analysis command above can
+be used to audit and regenerate these files later.
 
 ## Troubleshooting
 
@@ -707,7 +777,7 @@ To regenerate the existing percentile figures in the same invocation, add:
 
 useful Command
 
-cd /home/deepaksingh/Documents/gov-portal-network-study
+cd gov-portal-network-study
 source .venv/bin/activate
 
 for p in myscheme agmarknet jjm_citizen_corner pmfby diksha janaushadhi; do

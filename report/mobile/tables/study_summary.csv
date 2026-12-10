@@ -1,0 +1,10 @@
+app,direction,profile,layer,throughput_mbps,download_mbps,upload_mbps,download_loss_pct,completed,elapsed_ms,completion_duration_ms,slowdown_vs_p50,failure_step,error,invalid_attempts,mahimahi_downlink_events,mahimahi_uplink_events
+damini,download,P50,coarse,31.995752,31.995752,7.113619,0.760459,False,5859.64,,,wait_for_lightning_status,RuntimeError: damini closed while waiting for UI readiness; foreground package is 'com.google.android.apps.nexuslauncher',0,19301,6206
+damini,upload,P50,coarse,7.113619,31.995752,7.113619,0.760459,True,5213.05,5213.05,1.0,,,0,15648,3796
+damini,upload,P25,coarse,0.614737,31.995752,0.614737,0.760459,True,4853.2,4853.2,0.931,,,0,14704,722
+damini,upload,P20,coarse,0.2465,31.995752,0.2465,0.760459,True,4873.01,4873.01,0.935,,,0,14668,457
+damini,upload,P10,coarse,0.083146,31.995752,0.083146,0.760459,True,4664.1,4664.1,0.895,,,0,13956,237
+damini,upload,P5,coarse,0.076293,31.995752,0.076293,0.760459,True,4562.74,4562.74,0.875,,,0,13782,320
+damini,upload,P1,coarse,0.023676,31.995752,0.023676,0.760459,True,5418.67,5418.67,1.039,,,0,15894,159
+mausam,download,P50,coarse,31.995752,31.995752,7.113619,0.760459,False,128072.61,,,wait_for_lightning_view,TimeoutError: Mausam Lightning view did not load,0,344992,78529
+mausam,upload,P50,coarse,7.113619,31.995752,7.113619,0.760459,False,127384.48,,,open_lightning,"XPathElementNotFoundError: #(XPath('//*[@content-desc=""Lightning"" and @clickable=""true""]'))",0,341577,77005

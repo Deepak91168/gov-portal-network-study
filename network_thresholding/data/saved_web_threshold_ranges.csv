@@ -1,0 +1,13 @@
+portal,direction,threshold_status,highest_tested_fail_mbps,failure_profile,failure_successful_runs,failure_completed_runs,lowest_tested_pass_mbps,success_profile,pass_successful_runs,pass_completed_runs,interpretation
+myscheme,download,refined,0.35401796774316413,R1,1,5,0.42353204178059556,R3,5,5,refined observed fail/pass bracket; values are specific to this portal and direction
+myscheme,upload,refined,0.042500741969993885,R1,1,5,0.04919472725602652,R3,3,5,refined observed fail/pass bracket; values are specific to this portal and direction
+agmarknet,download,no_failure_observed_at_lowest_tested_rate,,,,,0.172815,P1,4,5,threshold is below the lowest tested profile; failure boundary not found
+agmarknet,upload,no_failure_observed_at_lowest_tested_rate,,,,,0.023676,P1,4,5,threshold is below the lowest tested profile; failure boundary not found
+jjm_citizen_corner,download,refined,2.486288923457387,R2,0,5,2.8581520072861895,R3,3,5,refined observed fail/pass bracket; values are specific to this portal and direction
+jjm_citizen_corner,upload,refined,0.16399329337285956,R3,1,5,0.18785511856038448,R2,3,5,refined observed fail/pass bracket; values are specific to this portal and direction
+pmfby,download,refined,0.35401796774316413,R1,1,5,0.42353204178059556,R3,5,5,refined observed fail/pass bracket; values are specific to this portal and direction
+pmfby,upload,refined,0.027405035971748502,R3,2,5,0.03172140549978161,R2,3,5,refined observed fail/pass bracket; values are specific to this portal and direction
+janaushadhi,download,refined,0.35401796774316413,R1,2,5,0.42353204178059556,R3,4,5,refined observed fail/pass bracket; values are specific to this portal and direction
+janaushadhi,upload,refined,0.027405035971748502,R3,2,5,0.03172140549978161,R2,5,5,refined observed fail/pass bracket; values are specific to this portal and direction
+diksha,download,inconclusive_auth_ui_failures,,,,,5.737913,P20,4,5,failure results excluded: authentication/login-board-selector errors; no valid failure-side threshold
+diksha,upload,inconclusive_auth_ui_failures,,,,,,,,,failure results excluded: authentication/login-board-selector errors; no valid failure-side threshold
