@@ -178,7 +178,6 @@ results/
     myscheme/baseline/              Historical and new unshaped IIT experiments
     myscheme/controlled/            Scenario-specific controlled batches
     verification/                  Explicitly saved local validation evidence
-test_firefox.py                     Minimal browser connectivity diagnostic
 ```
 
 ## Android controlled experiments
@@ -774,16 +773,18 @@ To regenerate the existing percentile figures in the same invocation, add:
 --percentile-analysis results/<portal>/controlled/<percentile_batch>/analysis
 ```
 
+### Run K-means profiles across the six web portals
 
-useful Command
+From this repository’s root, after completing setup:
 
-cd gov-portal-network-study
+```bash
 source .venv/bin/activate
 
 for p in myscheme agmarknet jjm_citizen_corner pmfby diksha janaushadhi; do
   echo "=== $p $(date) ===" | tee -a kmeans_n5_run.log
   python -m scripts.run_kmeans_experiment --portal $p --runs 5 2>&1 | tee -a kmeans_n5_run.log
 done
+```
 
 ## Adaptive two-layer throughput-threshold study
 
