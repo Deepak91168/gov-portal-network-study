@@ -1,6 +1,6 @@
 # Government Portal Network Study
 
-Part of the [IIT Delhi ICTD 2026 course archive](https://github.com/Deepak91168/IITD-ICTD-2026), which contains the final report, presentations, and M-Lab analysis notebooks. This repository maintains the experiment implementation separately.
+Part of the [Deepak Singh’s ICTD 2026 submissions](https://github.com/Deepak91168/IITD-ICTD-2026), which contains the final report, presentations, and M-Lab analysis notebooks. This repository maintains the experiment implementation separately.
 
 Browser-based performance experiments for government web portals under different
 network conditions. The implementation automates multiple portal workflows with
